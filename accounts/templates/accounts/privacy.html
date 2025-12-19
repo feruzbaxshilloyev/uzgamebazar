@@ -1,0 +1,62 @@
+{% load static %}
+
+{% block title %}{{ title }} - GameBazar{% endblock %}
+
+{% block content %}
+<div class="container py-5">
+    <div class="row">
+        <div class="col-lg-10 mx-auto">
+            <div class="card shadow">
+                <div class="card-header bg-dark text-white">
+                    <h1 class="h3 mb-0">🔒 {{ title }}</h1>
+                </div>
+                <div class="card-body">
+                    <p class="text-muted mb-4">So'nggi yangilangan: {{ last_updated }}</p>
+                    
+                    <div class="content">
+                        <h2>1. Ma'lumotlarni yig'ish</h2>
+                        <p>Quyidagi ma'lumotlarni yig'amiz:</p>
+                        <ul>
+                            <li>Shaxsiy ma'lumotlar (ism, email, telefon)</li>
+                            <li>Foydalanish statistikasi</li>
+                        </ul>
+                        
+                        <h2>2. Ma'lumotlardan foydalanish</h2>
+                        <p>Yig'ilgan ma'lumotlar quyidagilar uchun ishlatiladi:</p>
+                        <ul>
+                            <li>Xizmatlarni takomillashtirish</li>
+                            <li>Xavfsizlikni ta'minlash</li>
+                            <li>Texnik yordam ko'rsatish</li>
+                            <li>Qonuniy talablarga javob berish</li>
+                        </ul>
+                        
+                        <h2>3. Ma'lumotlarni himoya qilish</h2>
+                        <p>Ma'lumotlaringizni quyidagi usullar bilan himoya qilamiz:</p>
+                        <ul>
+                            <li>Xavfsiz serverlar</li>
+                            <li>Muntazam auditlar</li>
+                            <li>Kirish nazorati</li>
+                        </ul>
+                        
+                        <h2>4. Cookie fayllari</h2>
+                        <p>Saytning to'g'ri ishlashi uchun cookie fayllaridan foydalanamiz. Cookie sozlamalarini brauzeringiz orqali o'zgartirishingiz mumkin.</p>
+                        
+                        <h2>5. Huquqlaringiz</h2>
+                        <p>Siz quyidagi huquqlarga egasiz:</p>
+                        <ul>
+                            <li>Ma'lumotlaringizni ko'rish</li>
+                            <li>Tuzatish so'rash</li>
+                            <li>O'chirishni talab qilish</li>
+                            <li>Ma'lumotlarni o'tkazishni cheklash</li>
+                        </ul>
+                    </div>
+                    
+                    <div class="mt-4 p-3 bg-light rounded">
+                        <p class="mb-0">Maxfiylik bilan bog'liq savollaringiz uchun: <a href="mailto:uzgamebazar@gmail.com">uzgamebazar@gmail.com</a></p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

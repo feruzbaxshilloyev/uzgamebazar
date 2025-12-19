@@ -1,0 +1,858 @@
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Ko'p Beriladigan Savollar (FAQ) - GameBazar</title>
+    
+    <!-- Bootstrap 5 CSS -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <!-- Bootstrap Icons -->
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.0/font/bootstrap-icons.css">
+    
+    <style>
+        :root {
+            --xbox-green: #107C10;
+            --xbox-dark-green: #0E5A0E;
+            --xbox-black: #000000;
+            --xbox-dark-gray: #1A1A1A;
+            --xbox-gray: #333333;
+            --xbox-light-gray: #555555;
+            --xbox-white: #FFFFFF;
+            --xbox-accent: #7CD96B;
+            --xbox-blue: #00A4EF;
+            --xbox-red: #E81123;
+            --xbox-yellow: #FFC107;
+        }
+
+        body {
+            background: linear-gradient(135deg, var(--xbox-black) 0%, var(--xbox-dark-gray) 100%);
+            color: var(--xbox-white);
+            font-family: 'Segoe UI', 'Helvetica Neue', Arial, sans-serif;
+            min-height: 100vh;
+            padding-top: 20px;
+            padding-bottom: 20px;
+        }
+
+        /* Xbox Navigation */
+        .navbar-custom {
+            background: linear-gradient(135deg, var(--xbox-dark-gray) 0%, var(--xbox-gray) 100%);
+            border-bottom: 3px solid var(--xbox-green);
+            box-shadow: 0 4px 15px rgba(16, 124, 16, 0.2);
+        }
+
+        .xbox-btn {
+            background: linear-gradient(135deg, var(--xbox-green) 0%, var(--xbox-dark-green) 100%);
+            border: none;
+            color: var(--xbox-white);
+            padding: 10px 25px;
+            border-radius: 4px;
+            font-weight: 600;
+            transition: all 0.3s;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+            text-decoration: none;
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .xbox-btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 8px 20px rgba(16, 124, 16, 0.4);
+            color: var(--xbox-white);
+        }
+
+        .xbox-btn-outline {
+            background: transparent;
+            border: 2px solid var(--xbox-green);
+            color: var(--xbox-accent);
+        }
+
+        .xbox-btn-outline:hover {
+            background: var(--xbox-green);
+            color: var(--xbox-white);
+        }
+
+        /* Xbox Container */
+        .xbox-container {
+            max-width: 1000px;
+            margin: 0 auto;
+            padding: 0 15px;
+        }
+
+        /* Xbox Header */
+        .xbox-header {
+            background: linear-gradient(135deg, var(--xbox-dark-gray) 0%, var(--xbox-gray) 100%);
+            border-radius: 15px;
+            padding: 40px;
+            margin-bottom: 30px;
+            border: 2px solid var(--xbox-green);
+            text-align: center;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .xbox-header::before {
+            content: '';
+            position: absolute;
+            top: -50%;
+            right: -50%;
+            width: 200px;
+            height: 200px;
+            background: rgba(16, 124, 16, 0.1);
+            border-radius: 50%;
+        }
+
+        /* Xbox Search Box */
+        .xbox-search-box {
+            background: linear-gradient(135deg, var(--xbox-dark-gray) 0%, var(--xbox-gray) 100%);
+            border-radius: 15px;
+            padding: 30px;
+            margin-bottom: 40px;
+            border: 2px solid var(--xbox-light-gray);
+        }
+
+        .search-container {
+            position: relative;
+        }
+
+        .xbox-search-input {
+            background: linear-gradient(135deg, var(--xbox-gray) 0%, var(--xbox-dark-gray) 100%);
+            border: 2px solid var(--xbox-light-gray);
+            color: var(--xbox-white);
+            padding: 15px 20px;
+            border-radius: 10px;
+            font-size: 1.1rem;
+            width: 100%;
+            padding-right: 60px;
+            transition: all 0.3s;
+        }
+
+        .xbox-search-input:focus {
+            outline: none;
+            border-color: var(--xbox-green);
+            box-shadow: 0 0 0 3px rgba(16, 124, 16, 0.2);
+        }
+
+        .xbox-search-btn {
+            position: absolute;
+            right: 5px;
+            top: 50%;
+            transform: translateY(-50%);
+            background: linear-gradient(135deg, var(--xbox-green) 0%, var(--xbox-dark-green) 100%);
+            border: none;
+            color: var(--xbox-white);
+            padding: 10px 25px;
+            border-radius: 8px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s;
+        }
+
+        .xbox-search-btn:hover {
+            background: linear-gradient(135deg, var(--xbox-dark-green) 0%, #0E5A0E 100%);
+        }
+
+        /* Xbox Accordion */
+        .xbox-accordion {
+            background: linear-gradient(135deg, var(--xbox-dark-gray) 0%, var(--xbox-gray) 100%);
+            border-radius: 15px;
+            border: 2px solid var(--xbox-light-gray);
+            overflow: hidden;
+            margin-bottom: 30px;
+        }
+
+        .accordion-item {
+            background: transparent;
+            border: none;
+            border-bottom: 2px solid var(--xbox-gray);
+        }
+
+        .accordion-item:last-child {
+            border-bottom: none;
+        }
+
+        .accordion-button {
+            background: linear-gradient(135deg, var(--xbox-gray) 0%, var(--xbox-dark-gray) 100%);
+            color: var(--xbox-white);
+            font-weight: 600;
+            font-size: 1.1rem;
+            padding: 20px 25px;
+            border: none;
+            box-shadow: none;
+            transition: all 0.3s;
+        }
+
+        .accordion-button:not(.collapsed) {
+            background: linear-gradient(135deg, var(--xbox-green) 0%, var(--xbox-dark-green) 100%);
+            color: var(--xbox-white);
+            border-bottom: 2px solid var(--xbox-green);
+        }
+
+        .accordion-button:focus {
+            box-shadow: 0 0 0 3px rgba(16, 124, 16, 0.3);
+            border-color: var(--xbox-green);
+        }
+
+        .accordion-button::after {
+            background-image: url("data:image/svg+xml,%3csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16' fill='%237cd96b'%3e%3cpath fill-rule='evenodd' d='M1.646 4.646a.5.5 0 0 1 .708 0L8 10.293l5.646-5.647a.5.5 0 0 1 .708.708l-6 6a.5.5 0 0 1-.708 0l-6-6a.5.5 0 0 1 0-.708z'/%3e%3c/svg%3e");
+            transform: rotate(-90deg);
+            transition: transform 0.3s;
+        }
+
+        .accordion-button:not(.collapsed)::after {
+            background-image: url("data:image/svg+xml,%3csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16' fill='%23ffffff'%3e%3cpath fill-rule='evenodd' d='M1.646 4.646a.5.5 0 0 1 .708 0L8 10.293l5.646-5.647a.5.5 0 0 1 .708.708l-6 6a.5.5 0 0 1-.708 0l-6-6a.5.5 0 0 1 0-.708z'/%3e%3c/svg%3e");
+            transform: rotate(0deg);
+        }
+
+        .accordion-body {
+            background: linear-gradient(135deg, rgba(16, 124, 16, 0.1), rgba(42, 82, 152, 0.1));
+            color: var(--xbox-white);
+            padding: 25px;
+            line-height: 1.8;
+            border-top: 2px solid var(--xbox-green);
+        }
+
+        /* Question Form */
+        .question-form {
+            background: linear-gradient(135deg, var(--xbox-dark-gray) 0%, var(--xbox-gray) 100%);
+            border-radius: 15px;
+            padding: 40px;
+            border: 2px solid var(--xbox-green);
+            margin-top: 40px;
+        }
+
+        .xbox-input {
+            background: linear-gradient(135deg, var(--xbox-gray) 0%, var(--xbox-dark-gray) 100%);
+            border: 2px solid var(--xbox-light-gray);
+            color: var(--xbox-white);
+            padding: 15px;
+            border-radius: 8px;
+            font-size: 1rem;
+            transition: all 0.3s;
+            width: 100%;
+        }
+
+        .xbox-input:focus {
+            outline: none;
+            border-color: var(--xbox-green);
+            box-shadow: 0 0 0 3px rgba(16, 124, 16, 0.2);
+        }
+
+        .xbox-textarea {
+            background: linear-gradient(135deg, var(--xbox-gray) 0%, var(--xbox-dark-gray) 100%);
+            border: 2px solid var(--xbox-light-gray);
+            color: var(--xbox-white);
+            padding: 15px;
+            border-radius: 8px;
+            font-size: 1rem;
+            transition: all 0.3s;
+            width: 100%;
+            min-height: 120px;
+            resize: vertical;
+        }
+
+        .xbox-textarea:focus {
+            outline: none;
+            border-color: var(--xbox-green);
+            box-shadow: 0 0 0 3px rgba(16, 124, 16, 0.2);
+        }
+
+        .xbox-submit-btn {
+            background: linear-gradient(135deg, var(--xbox-green) 0%, var(--xbox-dark-green) 100%);
+            border: 2px solid var(--xbox-accent);
+            color: var(--xbox-white);
+            padding: 15px 40px;
+            border-radius: 8px;
+            font-size: 1.1rem;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            cursor: pointer;
+            transition: all 0.3s;
+            width: 100%;
+            margin-top: 20px;
+        }
+
+        .xbox-submit-btn:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 10px 25px rgba(16, 124, 16, 0.5);
+        }
+
+        /* Stats */
+        .stats-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 20px;
+            margin-bottom: 40px;
+        }
+
+        .stat-card {
+            background: linear-gradient(135deg, var(--xbox-gray) 0%, var(--xbox-dark-gray) 100%);
+            border-radius: 10px;
+            padding: 25px;
+            text-align: center;
+            border: 2px solid var(--xbox-light-gray);
+            transition: all 0.3s;
+        }
+
+        .stat-card:hover {
+            border-color: var(--xbox-green);
+            transform: translateY(-5px);
+        }
+
+        .stat-number {
+            font-size: 2.5rem;
+            font-weight: 800;
+            margin-bottom: 10px;
+            background: linear-gradient(135deg, var(--xbox-accent), var(--xbox-green));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        .stat-label {
+            color: var(--xbox-accent);
+            font-size: 0.9rem;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+
+        /* Xbox Footer */
+        .xbox-footer {
+            background: linear-gradient(135deg, var(--xbox-dark-gray) 0%, var(--xbox-black) 100%);
+            border-top: 3px solid var(--xbox-green);
+            padding: 30px 0;
+            margin-top: 50px;
+            border-radius: 15px 15px 0 0;
+        }
+
+        .xbox-logo {
+            font-size: 1.5rem;
+            font-weight: 800;
+            color: var(--xbox-green);
+            text-transform: uppercase;
+            letter-spacing: 2px;
+        }
+
+        .footer-links a {
+            color: var(--xbox-accent);
+            text-decoration: none;
+            margin: 0 10px;
+            transition: color 0.3s;
+        }
+
+        .footer-links a:hover {
+            color: var(--xbox-white);
+            text-decoration: underline;
+        }
+
+        /* No Results */
+        .no-results {
+            text-align: center;
+            padding: 40px;
+            color: var(--xbox-light-gray);
+        }
+
+        /* Responsive */
+        @media (max-width: 768px) {
+            .xbox-container {
+                padding: 0 10px;
+            }
+            
+            .xbox-header {
+                padding: 25px 20px;
+            }
+            
+            .stats-grid {
+                grid-template-columns: 1fr;
+            }
+            
+            .question-form {
+                padding: 25px;
+            }
+            
+            .xbox-search-box {
+                padding: 20px;
+            }
+        }
+
+        /* Custom Scrollbar */
+        ::-webkit-scrollbar {
+            width: 12px;
+        }
+
+        ::-webkit-scrollbar-track {
+            background: var(--xbox-dark-gray);
+        }
+
+        ::-webkit-scrollbar-thumb {
+            background: var(--xbox-green);
+            border-radius: 6px;
+        }
+
+        ::-webkit-scrollbar-thumb:hover {
+            background: var(--xbox-accent);
+        }
+    </style>
+</head>
+<body>
+    <!-- Xbox Navigation -->
+    <nav class="navbar navbar-expand-lg navbar-custom navbar-dark rounded">
+        <div class="container">
+            <a class="navbar-brand fw-bold d-flex align-items-center" href="/">
+                <span class="xbox-logo">GameBazar</span>
+            </a>
+            <div>
+                <a href="/" class="xbox-btn">
+                    <i class="bi bi-arrow-left me-2"></i> Bosh sahifa
+                </a>
+                <a href="{% url 'acc:help' %}" class="xbox-btn xbox-btn-outline ms-3">
+                    <i class="bi bi-question-circle me-2"></i> Yordam
+                </a>
+            </div>
+        </div>
+    </nav>
+
+    <div class="xbox-container">
+        <!-- Xbox Header -->
+        <div class="xbox-header">
+            <h1 class="display-5 fw-bold mb-3" style="color: var(--xbox-accent);">
+                ❔ Ko'p Beriladigan Savollar
+            </h1>
+            <p class="mb-0" style="color: var(--xbox-blue);">
+                Foydalanuvchilarimiz tomonidan eng ko'p so'raladigan savollarga javoblar
+            </p>
+        </div>
+
+        <!-- Stats -->
+        <div class="stats-grid">
+            <div class="stat-card">
+                <div class="stat-number">{{ faqs|length }}</div>
+                <div class="stat-label">Savollar</div>
+            </div>
+            <div class="stat-card">
+                <div class="stat-number">95%</div>
+                <div class="stat-label">Javobdan qoniqish</div>
+            </div>
+            <div class="stat-card">
+                <div class="stat-number">24s</div>
+                <div class="stat-label">O'rtacha javob vaqti</div>
+            </div>
+            <div class="stat-card">
+                <div class="stat-number">1K+</div>
+                <div class="stat-label">Kunlik foydalanuvchi</div>
+            </div>
+        </div>
+
+        <!-- Search Box -->
+        <div class="xbox-search-box">
+            <div class="search-container">
+                <input type="text" 
+                       class="xbox-search-input" 
+                       placeholder="Savolingizni yozing... Masalan: 'to'lov', 'hisob', 'xavfsizlik'..." 
+                       id="faqSearch">
+                <button class="xbox-search-btn" onclick="searchFAQ()">
+                    <i class="bi bi-search me-2"></i> Qidirish
+                </button>
+            </div>
+        </div>
+
+        <!-- FAQ Accordion -->
+        <div class="xbox-accordion">
+            <div class="accordion" id="faqAccordion">
+                {% for faq in faqs %}
+                <div class="accordion-item" id="faq-item-{{ forloop.counter }}">
+                    <h2 class="accordion-header">
+                        <button class="accordion-button {% if not forloop.first %}collapsed{% endif %}" 
+                                type="button" 
+                                data-bs-toggle="collapse" 
+                                data-bs-target="#faq{{ forloop.counter }}">
+                            <i class="bi bi-question-circle me-3" style="color: var(--xbox-accent);"></i>
+                            {{ faq.question }}
+                        </button>
+                    </h2>
+                    <div id="faq{{ forloop.counter }}" 
+                         class="accordion-collapse collapse {% if forloop.first %}show{% endif %}" 
+                         data-bs-parent="#faqAccordion">
+                        <div class="accordion-body">
+                            {{ faq.answer|safe|linebreaks }}
+                        </div>
+                    </div>
+                </div>
+                {% empty %}
+                <div class="no-results">
+                    <i class="bi bi-question-circle" style="font-size: 3rem; color: var(--xbox-light-gray);"></i>
+                    <h4 class="mt-3" style="color: var(--xbox-accent);">Hozircha savollar mavjud emas</h4>
+                    <p>Tez orada savollar qo'shiladi</p>
+                </div>
+                {% endfor %}
+            </div>
+        </div>
+
+        <!-- Question Form -->
+        <div class="question-form">
+            <h3 class="mb-4" style="color: var(--xbox-accent);">
+                <i class="bi bi-question-square me-2"></i> Savolingizga javob topolmadingizmi?
+            </h3>
+            <p class="mb-4" style="color: var(--xbox-white);">
+                Bizga savolingizni yuboring, 24 soat ichida javob beramiz
+            </p>
+            
+            <form id="faqForm">
+                <div class="row mb-3">
+                    <div class="col-md-6 mb-3 mb-md-0">
+                        <label for="name" class="form-label" style="color: var(--xbox-accent);">
+                            Ismingiz <span style="color: var(--xbox-red);">*</span>
+                        </label>
+                        <input type="text" 
+                               class="xbox-input" 
+                               id="name" 
+                               placeholder="Ismingizni kiriting" 
+                               required>
+                    </div>
+                    <div class="col-md-6">
+                        <label for="email" class="form-label" style="color: var(--xbox-accent);">
+                            Elektron pochta <span style="color: var(--xbox-red);">*</span>
+                        </label>
+                        <input type="email" 
+                               class="xbox-input" 
+                               id="email" 
+                               placeholder="email@misol.uz" 
+                               required>
+                    </div>
+                </div>
+                
+                <div class="mb-3">
+                    <label for="question" class="form-label" style="color: var(--xbox-accent);">
+                        Sizning savolingiz <span style="color: var(--xbox-red);">*</span>
+                    </label>
+                    <textarea class="xbox-textarea" 
+                              id="question" 
+                              placeholder="Savolingizni batafsil yozing..." 
+                              rows="4" 
+                              required></textarea>
+                    <small style="color: var(--xbox-light-gray); display: block; margin-top: 5px;">
+                        <i class="bi bi-info-circle me-1"></i>
+                        Iltimos, savolingizni imkon qadar batafsil va aniq yozing.
+                    </small>
+                </div>
+                
+                <div class="mb-4">
+                    <div class="form-check">
+                        <input class="form-check-input" 
+                               type="checkbox" 
+                               id="terms" 
+                               required 
+                               style="background-color: var(--xbox-gray); border-color: var(--xbox-green);">
+                        <label class="form-check-label" for="terms" style="color: var(--xbox-white);">
+                            <a href="/terms" style="color: var(--xbox-accent); text-decoration: none;">
+                                Foydalanish shartlari
+                            </a> va 
+                            <a href="/privacy" style="color: var(--xbox-accent); text-decoration: none;">
+                                Maxfiylik siyosati
+                            </a>ga roziman
+                        </label>
+                    </div>
+                </div>
+                
+                <div class="d-flex justify-content-between">
+                    <button type="button" 
+                            class="xbox-submit-btn" 
+                            onclick="submitQuestion()"
+                            style="max-width: 300px;">
+                        <i class="bi bi-send me-2"></i> Savol yuborish
+                    </button>
+                    
+                    <button type="reset" 
+                            class="xbox-btn-outline" 
+                            style="max-width: 200px;">
+                        <i class="bi bi-eraser me-2"></i> Tozalash
+                    </button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <!-- Xbox Footer -->
+    <footer class="xbox-footer">
+        <div class="container">
+            <div class="row align-items-center">
+                <div class="col-md-4 mb-4 mb-md-0">
+                    <div class="d-flex align-items-center">
+                        <div>
+                            <h3 class="xbox-logo mb-2">GameBazar</h3>
+                            <p class="mb-0" style="color: var(--xbox-accent);">
+                                O'yin accountlari xavfsiz savdosi
+                            </p>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-md-4 mb-4 mb-md-0 text-center">
+                    <div class="footer-links">
+                        <a href="/terms">Foydalanish shartlari</a>
+                        <a href="/privacy">Maxfiylik siyosati</a>
+                        <a href="/help">Yordam markazi</a>
+                        <a href="/faq">Ko'p beriladigan savollar</a>
+                    </div>
+                </div>
+                <div class="col-md-4 text-center text-md-end">
+                    <p class="mb-2" style="color: var(--xbox-accent);">
+                        <i class="bi bi-envelope me-2"></i>
+                        baxshilloyevferuz23@gmail.com
+                    </p>
+                    <p class="mb-0" style="color: var(--xbox-accent);">
+                        <i class="bi bi-telephone me-2"></i>
+                        +998 (90) 451-45-51
+                    </p>
+                </div>
+            </div>
+            <hr class="my-4" style="border-color: var(--xbox-green); opacity: 0.3;">
+            <div class="text-center">
+                <p class="mb-0" style="color: var(--xbox-accent);">
+                    © 2024 GameBazar. Barcha huquqlar himoyalangan.
+                </p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Bootstrap JS -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+    
+    <script>
+        // FAQ search function
+        function searchFAQ() {
+            const searchTerm = document.getElementById('faqSearch').value.toLowerCase().trim();
+            const faqItems = document.querySelectorAll('.accordion-item');
+            let foundCount = 0;
+            
+            if (!searchTerm) {
+                // Show all items if search is empty
+                faqItems.forEach(item => {
+                    item.style.display = 'block';
+                    item.style.opacity = '1';
+                    item.style.transform = 'translateY(0)';
+                });
+                return;
+            }
+            
+            faqItems.forEach(item => {
+                const question = item.querySelector('.accordion-button').textContent.toLowerCase();
+                const answer = item.querySelector('.accordion-body').textContent.toLowerCase();
+                
+                if (question.includes(searchTerm) || answer.includes(searchTerm)) {
+                    item.style.display = 'block';
+                    item.style.opacity = '1';
+                    item.style.transform = 'translateY(0)';
+                    
+                    // Highlight search term
+                    const questionElement = item.querySelector('.accordion-button');
+                    const answerElement = item.querySelector('.accordion-body');
+                    
+                    questionElement.innerHTML = questionElement.innerHTML.replace(
+                        new RegExp(searchTerm, 'gi'),
+                        match => `<span style="background: var(--xbox-yellow); color: var(--xbox-black); padding: 2px 4px; border-radius: 3px;">${match}</span>`
+                    );
+                    
+                    answerElement.innerHTML = answerElement.innerHTML.replace(
+                        new RegExp(searchTerm, 'gi'),
+                        match => `<span style="background: var(--xbox-yellow); color: var(--xbox-black); padding: 2px 4px; border-radius: 3px;">${match}</span>`
+                    );
+                    
+                    foundCount++;
+                } else {
+                    item.style.opacity = '0';
+                    item.style.transform = 'translateY(20px)';
+                    setTimeout(() => {
+                        item.style.display = 'none';
+                    }, 300);
+                }
+            });
+            
+            // Show results message
+            const resultsMessage = document.getElementById('resultsMessage') || 
+                document.createElement('div');
+            resultsMessage.id = 'resultsMessage';
+            resultsMessage.className = 'alert alert-info mt-3';
+            resultsMessage.style.background = 'linear-gradient(135deg, rgba(16, 124, 16, 0.1), rgba(124, 217, 107, 0.05))';
+            resultsMessage.style.border = '2px solid var(--xbox-green)';
+            resultsMessage.style.borderRadius = '10px';
+            resultsMessage.style.padding = '15px';
+            resultsMessage.style.color = 'var(--xbox-accent)';
+            resultsMessage.style.marginTop = '20px';
+            
+            const accordionParent = document.querySelector('.xbox-accordion');
+            
+            if (foundCount === 0) {
+                resultsMessage.innerHTML = `
+                    <i class="bi bi-search me-2"></i>
+                    "<strong>${searchTerm}</strong>" bo'yicha hech narsa topilmadi.
+                    Iltimos, boshqa kalit so'zlar bilan qidiring yoki savolingizni pastdagi forma orqali yuboring.
+                `;
+                
+                if (!document.getElementById('resultsMessage')) {
+                    accordionParent.parentNode.insertBefore(resultsMessage, accordionParent.nextSibling);
+                } else {
+                    document.getElementById('resultsMessage').innerHTML = resultsMessage.innerHTML;
+                }
+            } else {
+                resultsMessage.innerHTML = `
+                    <i class="bi bi-check-circle me-2"></i>
+                    <strong>${foundCount}</strong> ta natija topildi.
+                `;
+                
+                if (!document.getElementById('resultsMessage')) {
+                    accordionParent.parentNode.insertBefore(resultsMessage, accordionParent.nextSibling);
+                } else {
+                    document.getElementById('resultsMessage').innerHTML = resultsMessage.innerHTML;
+                }
+            }
+            
+            // Remove message after 5 seconds
+            setTimeout(() => {
+                if (resultsMessage.parentNode) {
+                    resultsMessage.style.opacity = '0';
+                    resultsMessage.style.transition = 'opacity 0.5s';
+                    setTimeout(() => {
+                        if (resultsMessage.parentNode) {
+                            resultsMessage.parentNode.removeChild(resultsMessage);
+                        }
+                    }, 500);
+                }
+            }, 5000);
+        }
+        
+        // Submit question function
+        function submitQuestion() {
+            const name = document.getElementById('name').value.trim();
+            const email = document.getElementById('email').value.trim();
+            const question = document.getElementById('question').value.trim();
+            const terms = document.getElementById('terms').checked;
+            
+            // Validation
+            if (!name || !email || !question) {
+                showNotification('Iltimos, barcha majburiy maydonlarni to\'ldiring!', 'error');
+                return;
+            }
+            
+            if (!terms) {
+                showNotification('Iltimos, foydalanish shartlariga rozilik bildiring!', 'error');
+                return;
+            }
+            
+            if (!validateEmail(email)) {
+                showNotification('Iltimos, to\'g\'ri elektron pochta manzilini kiriting!', 'error');
+                return;
+            }
+            
+            // Show success message
+            const form = document.getElementById('faqForm');
+            const successMessage = document.createElement('div');
+            successMessage.className = 'alert alert-success mt-3';
+            successMessage.style.background = 'linear-gradient(135deg, rgba(16, 124, 16, 0.2), rgba(124, 217, 107, 0.1))';
+            successMessage.style.border = '2px solid var(--xbox-green)';
+            successMessage.style.borderRadius = '10px';
+            successMessage.style.padding = '20px';
+            successMessage.style.color = 'var(--xbox-accent)';
+            successMessage.innerHTML = `
+                <h5 style="color: var(--xbox-green); margin-bottom: 10px;">
+                    <i class="bi bi-check-circle-fill me-2"></i> Savolingiz muvaffaqiyatli yuborildi!
+                </h5>
+                <p class="mb-0">
+                    <strong>${name}</strong>, savolingizni qabul qildik.<br>
+                    <strong>${email}</strong> elektron pochtangizga 24 soat ichida javob yuboramiz.<br>
+                    Savol ID: <strong>FAQ-${Date.now().toString().slice(-6)}</strong>
+                </p>
+            `;
+            
+            form.parentNode.insertBefore(successMessage, form.nextSibling);
+            
+            // Reset form
+            form.reset();
+            
+            // Scroll to success message
+            successMessage.scrollIntoView({ behavior: 'smooth' });
+            
+            // Remove success message after 10 seconds
+            setTimeout(() => {
+                if (successMessage.parentNode) {
+                    successMessage.style.opacity = '0';
+                    successMessage.style.transition = 'opacity 0.5s';
+                    setTimeout(() => {
+                        if (successMessage.parentNode) {
+                            successMessage.parentNode.removeChild(successMessage);
+                        }
+                    }, 500);
+                }
+            }, 10000);
+        }
+        
+        // Email validation
+        function validateEmail(email) {
+            const re = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+            return re.test(email);
+        }
+        
+        // Show notification
+        function showNotification(message, type = 'success') {
+            const alert = document.createElement('div');
+            alert.className = 'alert';
+            alert.style.position = 'fixed';
+            alert.style.top = '20px';
+            alert.style.right = '20px';
+            alert.style.zIndex = '9999';
+            alert.style.maxWidth = '400px';
+            alert.style.background = type === 'error' 
+                ? 'linear-gradient(135deg, rgba(232, 17, 35, 0.2), rgba(255, 107, 107, 0.1))'
+                : 'linear-gradient(135deg, rgba(16, 124, 16, 0.2), rgba(124, 217, 107, 0.1))';
+            alert.style.border = `2px solid ${type === 'error' ? 'var(--xbox-red)' : 'var(--xbox-green)'}`;
+            alert.style.borderRadius = '10px';
+            alert.style.padding = '15px 20px';
+            alert.style.color = type === 'error' ? '#ff6b6b' : 'var(--xbox-accent)';
+            alert.innerHTML = `
+                <div class="d-flex align-items-center">
+                    <i class="bi bi-${type === 'error' ? 'exclamation-triangle' : 'info-circle'}-fill me-3"></i>
+                    <div>${message}</div>
+                </div>
+            `;
+            
+            document.body.appendChild(alert);
+            
+            setTimeout(() => {
+                alert.style.opacity = '0';
+                alert.style.transition = 'opacity 0.5s';
+                setTimeout(() => alert.remove(), 500);
+            }, 3000);
+        }
+        
+        // Enter key support for search
+        document.getElementById('faqSearch').addEventListener('keyup', function(e) {
+            if (e.key === 'Enter') {
+                searchFAQ();
+            }
+        });
+        
+        // Highlight search box on focus
+        document.getElementById('faqSearch').addEventListener('focus', function() {
+            this.parentElement.style.borderColor = 'var(--xbox-green)';
+            this.parentElement.style.boxShadow = '0 0 0 3px rgba(16, 124, 16, 0.2)';
+        });
+        
+        document.getElementById('faqSearch').addEventListener('blur', function() {
+            this.parentElement.style.borderColor = 'var(--xbox-light-gray)';
+            this.parentElement.style.boxShadow = 'none';
+        });
+        
+        // Form field validation
+        document.querySelectorAll('.xbox-input, .xbox-textarea').forEach(input => {
+            input.addEventListener('input', function() {
+                if (this.value.trim()) {
+                    this.style.borderColor = 'var(--xbox-green)';
+                } else {
+                    this.style.borderColor = 'var(--xbox-light-gray)';
+                }
+            });
+        });
+    </script>
+</body>
+</html>

@@ -1,0 +1,181 @@
+{% load filter %}
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+    <meta charset="UTF-8" />
+    <title>{{ category.name }}</title>
+
+    <style>
+        body {
+            background:#121212;
+            color:white;
+            font-family: Arial, sans-serif;
+            margin:0;
+            padding:20px;
+        }
+
+        .back-btn {
+            color:#107c10;
+            text-decoration:none;
+            font-size:18px;
+            margin-bottom:20px;
+            display:inline-block;
+        }
+
+        h2 {
+            text-align:center;
+            margin-bottom:25px;
+        }
+
+        .grid {
+            display:grid;
+            grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+            gap:20px;
+        }
+
+        .card {
+            background:#1f1f1f;
+            border:1px solid #107c10;
+            padding:15px;
+            border-radius:10px;
+            transition:0.3s;
+            cursor:pointer;
+        }
+
+        .card:hover {
+            transform:scale(1.03);
+            background:#0f530f;
+        }
+
+        .card img {
+            width:100%;
+            height:150px;
+            object-fit:cover;
+            border-radius:10px;
+            margin-bottom:10px;
+        }
+
+        .title {
+            font-size:18px;
+            margin-bottom:5px;
+            font-weight:bold;
+        }
+
+        .price {
+            opacity:0.8;
+        }
+        .breadcrumb-box {
+    background: #1b1b1b;
+    padding: 12px 18px;
+    margin: 10px 0 20px 0;
+    border-radius: 10px;
+    color: #ccc;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    font-size: 0.95rem;
+    font-family: 'Roboto', sans-serif;
+    box-shadow: 0 0 10px rgba(16,124,16,0.4);
+}
+
+.breadcrumb-box a {
+    color: #7cd96b;
+    text-decoration: none;
+    font-weight: 600;
+}
+
+.breadcrumb-box a:hover {
+    color: #40c463;
+}
+
+.breadcrumb-box span {
+    opacity: 0.7;
+}
+
+.breadcrumb-box .active {
+    color: #fff;
+    font-weight: 700;
+}
+
+
+    </style>
+</head>
+
+<body>
+
+<a href="{% url 'acc:home' %}" class="back-btn">⬅ Orqaga</a>
+
+<h2>📂 {{ category.name }} bo‘yicha o‘yinlar</h2>
+<form method="get" style="margin: 20px; display: flex; gap: 10px; flex-wrap: wrap;">
+
+    <input type="text" name="title" placeholder="Nom bo‘yicha qidirish"
+           value="{{ request.GET.title }}"
+           style="padding: 8px; border-radius: 6px; border: 1px solid #555;">
+
+    <input type="number" name="min_price" placeholder="Minimal narx"
+           value="{{ request.GET.min_price }}"
+           style="padding: 8px; width: 120px; border-radius: 6px; border: 1px solid #555;">
+
+    <input type="number" name="max_price" placeholder="Maksimal narx"
+           value="{{ request.GET.max_price }}"
+           style="padding: 8px; width: 120px; border-radius: 6px; border: 1px solid #555;">
+
+    <button type="submit"
+            style="padding: 8px 14px; background:#107c10; color:white; border:none; border-radius:6px;">
+        Filter
+    </button>
+
+    <a href="." style="padding: 8px 14px; background:#444; color:white; border-radius:6px; text-decoration:none;">
+        Reset
+    </a>
+</form>
+
+<div style="margin: 15px 0; text-align:center;">
+    <a href="?sort=new"
+       style="padding:8px 15px; border-radius:8px; background:#107c10; color:white;
+              text-decoration:none; margin-right:5px; opacity:{% if sort == 'new' %}1{% else %}0.6{% endif %};">
+        Sana bo'yicha
+    </a>
+
+    <a href="?sort=cheap"
+       style="padding:8px 15px; border-radius:8px; background:#107c10; color:white;
+              text-decoration:none; margin-right:5px; opacity:{% if sort == 'cheap' %}1{% else %}0.6{% endif %};">
+        Arzon → Qimmat
+    </a>
+
+    <a href="?sort=expensive"
+       style="padding:8px 15px; border-radius:8px; background:#107c10; color:white;
+              text-decoration:none; opacity:{% if sort == 'expensive' %}1{% else %}0.6{% endif %};">
+        Qimmat → Arzon
+    </a>
+
+</div>
+
+<div class="breadcrumb-box">
+    <a href="{% url 'acc:home' %}">Home</a>
+    <span>›</span>
+    <a href="{% url 'post:post_list' %}">Posts</a>
+    <span>›</span>
+    <span class="active">{{ category }}</span>
+</div>
+<div class="grid">
+    {% for p, img in as.items %}
+<a href="{% url 'post:post_detail' p.id %}" style="text-decoration:none; color:white;">
+    <div class="card">
+
+        {% if img %}
+            <img src="{{ img.image.url }}" alt="{{ p.title }}">
+        {% else %}
+            <img src="https://via.placeholder.com/300x200?text=No+Image" alt="">
+        {% endif %}
+
+        <div class="title">{{ p.title }}</div>
+        <div class="price">{{ p.price|pp }} so‘m</div>
+    </div>
+</a>
+{% endfor %}
+
+</div>
+
+</body>
+</html>

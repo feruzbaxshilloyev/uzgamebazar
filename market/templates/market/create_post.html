@@ -1,0 +1,827 @@
+{% load filter %}
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+    <meta charset="UTF-8">
+    <title>Yangi E'lon | GameBazar</title>
+
+    <!-- Bootstrap 5 CSS -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <!-- Bootstrap Icons -->
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.0/font/bootstrap-icons.css">
+
+    <style>
+        :root {
+            --xbox-green: #107C10;
+            --xbox-dark-green: #0E5A0E;
+            --xbox-black: #000000;
+            --xbox-dark-gray: #1A1A1A;
+            --xbox-gray: #333333;
+            --xbox-light-gray: #555555;
+            --xbox-white: #FFFFFF;
+            --xbox-accent: #7CD96B;
+            --xbox-blue: #00A4EF;
+            --xbox-red: #E81123;
+            --xbox-yellow: #FFC107;
+        }
+
+        body {
+            background: linear-gradient(135deg, var(--xbox-black) 0%, var(--xbox-dark-gray) 100%);
+            color: var(--xbox-white);
+            font-family: 'Segoe UI', 'Helvetica Neue', Arial, sans-serif;
+            min-height: 100vh;
+            padding-top: 20px;
+            padding-bottom: 20px;
+        }
+
+        /* Xbox Navigation */
+        .navbar-custom {
+            background: linear-gradient(135deg, var(--xbox-dark-gray) 0%, var(--xbox-gray) 100%);
+            border-bottom: 3px solid var(--xbox-green);
+            box-shadow: 0 4px 15px rgba(16, 124, 16, 0.2);
+            margin-bottom: 30px;
+        }
+
+        .xbox-btn {
+            background: linear-gradient(135deg, var(--xbox-green) 0%, var(--xbox-dark-green) 100%);
+            border: none;
+            color: var(--xbox-white);
+            padding: 10px 25px;
+            border-radius: 4px;
+            font-weight: 600;
+            transition: all 0.3s;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+            text-decoration: none;
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .xbox-btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 8px 20px rgba(16, 124, 16, 0.4);
+            color: var(--xbox-white);
+        }
+
+        .xbox-btn-outline {
+            background: transparent;
+            border: 2px solid var(--xbox-green);
+            color: var(--xbox-accent);
+        }
+
+        .xbox-btn-outline:hover {
+            background: var(--xbox-green);
+            color: var(--xbox-white);
+        }
+
+        /* Xbox Container */
+        .xbox-container {
+            max-width: 800px;
+            margin: 0 auto;
+            padding: 0 15px;
+        }
+
+        /* Xbox Header */
+        .xbox-header {
+            background: linear-gradient(135deg, var(--xbox-dark-gray) 0%, var(--xbox-gray) 100%);
+            border-radius: 15px;
+            padding: 40px;
+            margin-bottom: 30px;
+            border: 2px solid var(--xbox-green);
+            text-align: center;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .xbox-header::before {
+            content: '';
+            position: absolute;
+            top: -50%;
+            right: -50%;
+            width: 200px;
+            height: 200px;
+            background: rgba(16, 124, 16, 0.1);
+            border-radius: 50%;
+        }
+
+        /* Xbox Form Card */
+        .xbox-form-card {
+            background: linear-gradient(135deg, var(--xbox-dark-gray) 0%, var(--xbox-gray) 100%);
+            border-radius: 15px;
+            padding: 40px;
+            border: 2px solid var(--xbox-green);
+            box-shadow: 0 15px 35px rgba(0,0,0,0.4);
+        }
+
+        /* Xbox Form Elements */
+        .xbox-input {
+            background: linear-gradient(135deg, var(--xbox-gray) 0%, var(--xbox-dark-gray) 100%);
+            border: 2px solid var(--xbox-light-gray);
+            color: var(--xbox-white);
+            padding: 15px;
+            border-radius: 8px;
+            font-size: 1rem;
+            transition: all 0.3s;
+            width: 100%;
+        }
+
+        .xbox-input:focus {
+            outline: none;
+            border-color: var(--xbox-green);
+            box-shadow: 0 0 0 3px rgba(16, 124, 16, 0.2);
+            background: linear-gradient(135deg, var(--xbox-dark-gray) 0%, var(--xbox-gray) 100%);
+        }
+
+        .xbox-textarea {
+            background: linear-gradient(135deg, var(--xbox-gray) 0%, var(--xbox-dark-gray) 100%);
+            border: 2px solid var(--xbox-light-gray);
+            color: var(--xbox-white);
+            padding: 15px;
+            border-radius: 8px;
+            font-size: 1rem;
+            transition: all 0.3s;
+            width: 100%;
+            min-height: 120px;
+            resize: vertical;
+        }
+
+        .xbox-textarea:focus {
+            outline: none;
+            border-color: var(--xbox-green);
+            box-shadow: 0 0 0 3px rgba(16, 124, 16, 0.2);
+        }
+
+        .xbox-select {
+            background: linear-gradient(135deg, var(--xbox-gray) 0%, var(--xbox-dark-gray) 100%);
+            border: 2px solid var(--xbox-light-gray);
+            color: var(--xbox-white);
+            padding: 15px;
+            border-radius: 8px;
+            font-size: 1rem;
+            transition: all 0.3s;
+            width: 100%;
+            cursor: pointer;
+        }
+
+        .xbox-select:focus {
+            outline: none;
+            border-color: var(--xbox-green);
+            box-shadow: 0 0 0 3px rgba(16, 124, 16, 0.2);
+        }
+
+        .xbox-select option {
+            background: var(--xbox-dark-gray);
+            color: var(--xbox-white);
+            padding: 10px;
+        }
+
+        .form-label {
+            color: var(--xbox-accent);
+            font-weight: 600;
+            margin-bottom: 8px;
+            display: block;
+            font-size: 1.05rem;
+        }
+
+        .form-group {
+            margin-bottom: 25px;
+        }
+
+        /* Xbox Image Upload */
+        .xbox-upload {
+            background: linear-gradient(135deg, var(--xbox-gray) 0%, var(--xbox-dark-gray) 100%);
+            border: 3px dashed var(--xbox-light-gray);
+            border-radius: 12px;
+            padding: 40px 20px;
+            text-align: center;
+            cursor: pointer;
+            transition: all 0.3s;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .xbox-upload:hover {
+            border-color: var(--xbox-green);
+            background: linear-gradient(135deg, rgba(16, 124, 16, 0.1), rgba(42, 82, 152, 0.1));
+        }
+
+        .xbox-upload.drag-over {
+            border-color: var(--xbox-blue);
+            background: linear-gradient(135deg, rgba(0, 164, 239, 0.2), rgba(16, 124, 16, 0.2));
+        }
+
+        .upload-icon {
+            font-size: 3rem;
+            color: var(--xbox-green);
+            margin-bottom: 15px;
+        }
+
+        .upload-text {
+            color: var(--xbox-white);
+            font-size: 1.1rem;
+            margin-bottom: 5px;
+        }
+
+        .upload-subtext {
+            color: var(--xbox-light-gray);
+            font-size: 0.9rem;
+        }
+
+        /* Image Preview */
+        .image-preview-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(100px, 1fr));
+            gap: 15px;
+            margin-top: 20px;
+        }
+
+        .preview-item {
+            position: relative;
+            border-radius: 8px;
+            overflow: hidden;
+            border: 2px solid var(--xbox-light-gray);
+            transition: all 0.3s;
+        }
+
+        .preview-item:hover {
+            border-color: var(--xbox-green);
+            transform: scale(1.05);
+        }
+
+        .preview-img {
+            width: 100%;
+            height: 100px;
+            object-fit: cover;
+            display: block;
+        }
+
+        .remove-btn {
+            position: absolute;
+            top: 5px;
+            right: 5px;
+            background: var(--xbox-red);
+            color: var(--xbox-white);
+            border: none;
+            border-radius: 50%;
+            width: 25px;
+            height: 25px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            font-size: 0.8rem;
+            opacity: 0.8;
+            transition: all 0.3s;
+        }
+
+        .remove-btn:hover {
+            opacity: 1;
+            transform: scale(1.1);
+        }
+
+        /* Xbox Submit Button */
+        .xbox-submit-btn {
+            background: linear-gradient(135deg, var(--xbox-green) 0%, var(--xbox-dark-green) 100%);
+            border: 2px solid var(--xbox-accent);
+            color: var(--xbox-white);
+            padding: 18px 40px;
+            border-radius: 8px;
+            font-size: 1.1rem;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            cursor: pointer;
+            transition: all 0.3s;
+            width: 100%;
+            margin-top: 20px;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .xbox-submit-btn:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 10px 25px rgba(16, 124, 16, 0.5);
+        }
+
+        .xbox-submit-btn:disabled {
+            opacity: 0.6;
+            cursor: not-allowed;
+            transform: none;
+        }
+
+        /* Xbox Alerts */
+        .xbox-alert {
+            background: linear-gradient(135deg, rgba(16, 124, 16, 0.2), rgba(124, 217, 107, 0.1));
+            border: 2px solid var(--xbox-green);
+            border-radius: 10px;
+            padding: 20px;
+            margin-bottom: 30px;
+            color: var(--xbox-accent);
+        }
+
+        .xbox-alert.error {
+            background: linear-gradient(135deg, rgba(232, 17, 35, 0.2), rgba(255, 107, 107, 0.1));
+            border-color: var(--xbox-red);
+            color: #ff6b6b;
+        }
+
+        .xbox-alert.warning {
+            background: linear-gradient(135deg, rgba(255, 193, 7, 0.2), rgba(255, 193, 7, 0.1));
+            border-color: var(--xbox-yellow);
+            color: var(--xbox-yellow);
+        }
+
+        /* Telegram Button */
+        .telegram-btn {
+            background: linear-gradient(135deg, #0088cc 0%, #006699 100%);
+            border: 2px solid #00B2FF;
+            color: var(--xbox-white);
+            padding: 12px 25px;
+            border-radius: 8px;
+            text-decoration: none;
+            display: inline-flex;
+            align-items: center;
+            gap: 10px;
+            font-weight: 600;
+            transition: all 0.3s;
+            margin-top: 15px;
+        }
+
+        .telegram-btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 8px 20px rgba(0, 136, 204, 0.4);
+            color: var(--xbox-white);
+        }
+
+        /* Form Errors */
+        .form-errors {
+            background: linear-gradient(135deg, rgba(232, 17, 35, 0.1), rgba(255, 107, 107, 0.05));
+            border: 2px solid var(--xbox-red);
+            border-radius: 10px;
+            padding: 20px;
+            margin-bottom: 25px;
+        }
+
+        .error-list {
+            list-style: none;
+            padding: 0;
+            margin: 0;
+        }
+
+        .error-item {
+            color: #ff6b6b;
+            padding: 5px 0;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .error-item i {
+            color: var(--xbox-red);
+        }
+
+        /* Xbox Footer */
+        .xbox-footer {
+            background: linear-gradient(135deg, var(--xbox-dark-gray) 0%, var(--xbox-black) 100%);
+            border-top: 3px solid var(--xbox-green);
+            padding: 30px 0;
+            margin-top: 50px;
+            border-radius: 15px 15px 0 0;
+        }
+
+        .xbox-logo {
+            font-size: 1.5rem;
+            font-weight: 800;
+            color: var(--xbox-green);
+            text-transform: uppercase;
+            letter-spacing: 2px;
+        }
+
+        /* Responsive */
+        @media (max-width: 768px) {
+            .xbox-container {
+                padding: 0 10px;
+            }
+
+            .xbox-form-card {
+                padding: 25px;
+            }
+
+            .xbox-header {
+                padding: 25px 20px;
+            }
+
+            .image-preview-grid {
+                grid-template-columns: repeat(auto-fill, minmax(80px, 1fr));
+            }
+
+            .preview-img {
+                height: 80px;
+            }
+        }
+
+        /* Custom Scrollbar */
+        ::-webkit-scrollbar {
+            width: 12px;
+        }
+
+        ::-webkit-scrollbar-track {
+            background: var(--xbox-dark-gray);
+        }
+
+        ::-webkit-scrollbar-thumb {
+            background: var(--xbox-green);
+            border-radius: 6px;
+        }
+
+        ::-webkit-scrollbar-thumb:hover {
+            background: var(--xbox-accent);
+        }
+    </style>
+</head>
+<body>
+    <!-- Xbox Navigation -->
+    <nav class="navbar navbar-expand-lg navbar-custom navbar-dark rounded">
+        <div class="container">
+            <a class="navbar-brand fw-bold d-flex align-items-center" href="/">
+                <span class="xbox-logo">GameBazar</span>
+            </a>
+            <div>
+                <a href="{% url 'acc:home' %}" class="xbox-btn">
+                    <i class="bi bi-arrow-left me-2"></i> Bosh sahifa
+                </a>
+            </div>
+        </div>
+    </nav>
+
+    <div class="xbox-container">
+        <!-- Xbox Header -->
+        <div class="xbox-header">
+            <h1 class="display-5 fw-bold mb-3" style="color: var(--xbox-accent);">
+                <i class="bi bi-plus-circle me-2"></i> Yangi E'lon
+            </h1>
+            <p class="mb-0" style="color: var(--xbox-blue);">
+                O'yin accountingizni sotish uchun e'lon joylang
+            </p>
+
+            <!-- Telegram Button -->
+            <a href="https://t.me/gamebazar23"
+               class="telegram-btn"
+               target="_blank">
+                <i class="bi bi-telegram"></i>
+                Telegramda e'lon berish
+            </a>
+        </div>
+
+        <!-- Admin Help Message -->
+        <div class="xbox-alert warning">
+            <div class="d-flex align-items-center">
+                <i class="bi bi-info-circle me-3" style="font-size: 1.5rem;"></i>
+                <div>
+                    <strong>Diqqat!</strong> Agar e'lon bermoqchi bo'lgan o'yin ro'yxatda mavjud bo'lmasa,
+                    <a href="{% url 'chat:chat_detail' 1 %}" style="color: var(--xbox-yellow); text-decoration: underline;">
+                        <strong>Admin</strong>
+                    </a>
+                    ga murojaat qiling.
+                </div>
+            </div>
+        </div>
+
+        <!-- Messages -->
+        {% if messages %}
+            {% for message in messages %}
+            <div class="xbox-alert {% if message.tags == 'error' %}error{% endif %}">
+                <div class="d-flex align-items-center">
+                    {% if message.tags == 'success' %}
+                    <i class="bi bi-check-circle-fill me-3" style="font-size: 1.5rem;"></i>
+                    {% elif message.tags == 'error' %}
+                    <i class="bi bi-exclamation-circle-fill me-3" style="font-size: 1.5rem;"></i>
+                    {% elif message.tags == 'warning' %}
+                    <i class="bi bi-exclamation-triangle-fill me-3" style="font-size: 1.5rem;"></i>
+                    {% endif %}
+                    <div>
+                        <strong>{{ message }}</strong>
+                    </div>
+                </div>
+            </div>
+            {% endfor %}
+        {% endif %}
+
+        <!-- Xbox Form Card -->
+        <div class="xbox-form-card">
+            <form method="POST" enctype="multipart/form-data" id="postForm">
+                {% csrf_token %}
+
+                <!-- Form Errors -->
+                {% if post_form.errors %}
+                <div class="form-errors">
+                    <h5 style="color: var(--xbox-red); margin-bottom: 15px;">
+                        <i class="bi bi-exclamation-triangle-fill me-2"></i>
+                        Xatoliklar tuzatilsin:
+                    </h5>
+                    <ul class="error-list">
+                        {% for field in post_form %}
+                            {% if field.errors %}
+                                {% for error in field.errors %}
+                                <li class="error-item">
+                                    <i class="bi bi-x-circle-fill"></i>
+                                    <strong>{{ field.label }}:</strong> {{ error }}
+                                </li>
+                                {% endfor %}
+                            {% endif %}
+                        {% endfor %}
+                    </ul>
+                </div>
+                {% endif %}
+
+                <!-- Django Form Fields -->
+                {% for field in post_form %}
+                <div class="form-group">
+                    <label for="{{ field.id_for_label }}" class="form-label">
+                        {{ field.label }}
+                        {% if field.field.required %}<span style="color: var(--xbox-red);">*</span>{% endif %}
+                    </label>
+
+                    {% if field.field.widget.input_type == 'select' %}
+                    <select name="{{ field.name }}" id="{{ field.id_for_label }}" class="xbox-select">
+                        {% for choice in field.field.choices %}
+                        <option value="{{ choice.0 }}"
+                                {% if field.value == choice.0 %}selected{% endif %}>
+                            {{ choice.1 }}
+                        </option>
+                        {% endfor %}
+                    </select>
+
+                    {% elif field.field.widget.input_type == 'textarea' %}
+                    <textarea name="{{ field.name }}" id="{{ field.id_for_label }}"
+                              class="xbox-textarea"
+                              placeholder="{{ field.field.widget.attrs.placeholder|default:'' }}"
+                              rows="4">{{ field.value|default:'' }}</textarea>
+
+                    {% else %}
+                    <input type="{{ field.field.widget.input_type }}"
+                           name="{{ field.name }}"
+                           id="{{ field.id_for_label }}"
+                           class="xbox-input"
+                           value="{{ field.value|default:'' }}"
+                           placeholder="{{ field.field.widget.attrs.placeholder|default:'' }}">
+                    {% endif %}
+
+                    {% if field.help_text %}
+                    <small style="color: var(--xbox-light-gray); font-size: 0.85rem; display: block; margin-top: 5px;">
+                        <i class="bi bi-info-circle me-1"></i> {{ field.help_text }}
+                    </small>
+                    {% endif %}
+                </div>
+                {% endfor %}
+
+                <!-- Image Upload Section -->
+                <div class="form-group">
+                    <label class="form-label">Rasmlar</label>
+
+                    <div class="xbox-upload" id="uploadArea">
+                        <div class="upload-icon">
+                            <i class="bi bi-cloud-arrow-up"></i>
+                        </div>
+                        <div class="upload-text">Rasmlarni yuklash uchun bosing yoki tortib keling</div>
+                        <div class="upload-subtext">Ko'pi bilan 5 ta rasm (JPG, PNG)</div>
+                        <input type="file"
+                               id="images"
+                               name="images"
+                               multiple
+                               accept="image/*"
+                               style="display: none;"
+                               onchange="handleImageUpload()">
+                    </div>
+
+                    <!-- Image Preview -->
+                    <div id="images-preview" class="image-preview-grid"></div>
+
+                    <small style="color: var(--xbox-light-gray); display: block; margin-top: 10px;">
+                        <i class="bi bi-lightbulb me-1"></i>
+                        Accountingizni yaxshiroq sotish uchun 3-5 ta sifatli rasm yuklang
+                    </small>
+                </div>
+
+                <!-- Submit Button -->
+                <button type="submit" class="xbox-submit-btn" id="submitBtn">
+                    <i class="bi bi-check-circle me-2"></i> E'lonni joylash
+                </button>
+            </form>
+        </div>
+
+        <!-- Help Section -->
+        <div class="xbox-alert" style="margin-top: 30px;">
+            <div class="d-flex align-items-center">
+                <i class="bi bi-question-circle me-3" style="font-size: 1.5rem;"></i>
+                <div>
+                    <h5 style="color: var(--xbox-accent); margin-bottom: 10px;">E'lon berish bo'yicha maslahatlar:</h5>
+                    <ul style="color: var(--xbox-white); padding-left: 20px; margin-bottom: 0;">
+                        <li>Account haqida batafsil ma'lumot bering</li>
+                        <li>Asl narxni belgilang (bozor narxlarini tekshiring)</li>
+                        <li>Yaxshi sifatli rasmlar yuklang</li>
+                        <li>To'g'ri kategoriya va rating tanlang</li>
+                        <li>Bog'lanish usullaringizni ko'rsating</li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Xbox Footer -->
+    <footer class="xbox-footer">
+        <div class="container">
+            <div class="row align-items-center">
+                <div class="col-md-4 mb-4 mb-md-0">
+                    <div class="d-flex align-items-center">
+                        <div>
+                            <h3 class="xbox-logo mb-2">GameBazar</h3>
+                            <p class="mb-0" style="color: var(--xbox-accent);">
+                                O'yin accountlari platformasi
+                            </p>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-md-4 mb-4 mb-md-0 text-center">
+                    <p class="mb-0" style="color: var(--xbox-accent);">
+                        <i class="bi bi-shield-check me-2"></i>
+                        Xavfsiz savdo kafolati
+                    </p>
+                </div>
+                <div class="col-md-4 text-center text-md-end">
+                    <p class="mb-0" style="color: var(--xbox-accent);">
+                        © 2024 GameBazar. Barcha huquqlar himoyalangan.
+                    </p>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Bootstrap JS -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+
+    <script>
+        // DOM Elements
+        const uploadArea = document.getElementById('uploadArea');
+        const fileInput = document.getElementById('images');
+        const previewContainer = document.getElementById('images-preview');
+        const submitBtn = document.getElementById('submitBtn');
+        const form = document.getElementById('postForm');
+
+        // Click upload area to trigger file input
+        uploadArea.addEventListener('click', () => {
+            fileInput.click();
+        });
+
+        // Drag and drop functionality
+        uploadArea.addEventListener('dragover', (e) => {
+            e.preventDefault();
+            uploadArea.classList.add('drag-over');
+        });
+
+        uploadArea.addEventListener('dragleave', () => {
+            uploadArea.classList.remove('drag-over');
+        });
+
+        uploadArea.addEventListener('drop', (e) => {
+            e.preventDefault();
+            uploadArea.classList.remove('drag-over');
+
+            if (e.dataTransfer.files.length) {
+                fileInput.files = e.dataTransfer.files;
+                handleImageUpload();
+            }
+        });
+
+        // Handle image upload and preview
+        function handleImageUpload() {
+            const files = fileInput.files;
+            previewContainer.innerHTML = '';
+
+            if (files && files.length > 0) {
+                // Limit to 5 images
+                const fileArray = Array.from(files).slice(0, 5);
+
+                fileArray.forEach((file, index) => {
+                    if (file.type.startsWith('image/')) {
+                        const reader = new FileReader();
+
+                        reader.onload = function(e) {
+                            const previewItem = document.createElement('div');
+                            previewItem.className = 'preview-item';
+
+                            const img = document.createElement('img');
+                            img.className = 'preview-img';
+                            img.src = e.target.result;
+                            img.alt = `Preview ${index + 1}`;
+
+                            const removeBtn = document.createElement('button');
+                            removeBtn.className = 'remove-btn';
+                            removeBtn.innerHTML = '×';
+                            removeBtn.onclick = function() {
+                                removeImage(index);
+                            };
+
+                            previewItem.appendChild(img);
+                            previewItem.appendChild(removeBtn);
+                            previewContainer.appendChild(previewItem);
+                        };
+
+                        reader.readAsDataURL(file);
+                    }
+                });
+
+                // Show warning if more than 5 images selected
+                if (files.length > 5) {
+                    showNotification('Faqat 5 ta rasm yuklash mumkin. Birinchi 5 tasi tanlandi.', 'warning');
+                }
+
+                // Update upload area text
+                uploadArea.querySelector('.upload-text').textContent = `${fileArray.length} ta rasm tanlandi`;
+            }
+        }
+
+        // Remove image from preview
+        function removeImage(index) {
+            const dt = new DataTransfer();
+            const files = fileInput.files;
+
+            for (let i = 0; i < files.length; i++) {
+                if (i !== index) {
+                    dt.items.add(files[i]);
+                }
+            }
+
+            fileInput.files = dt.files;
+            handleImageUpload();
+        }
+
+        // Show notification
+        function showNotification(message, type = 'info') {
+            const alert = document.createElement('div');
+            alert.className = `xbox-alert ${type === 'warning' ? 'warning' : ''}`;
+            alert.style.position = 'fixed';
+            alert.style.top = '20px';
+            alert.style.right = '20px';
+            alert.style.zIndex = '9999';
+            alert.style.maxWidth = '400px';
+            alert.innerHTML = `
+                <div class="d-flex align-items-center">
+                    <i class="bi bi-${type === 'warning' ? 'exclamation-triangle' : 'info-circle'}-fill me-3"></i>
+                    <div>${message}</div>
+                </div>
+            `;
+
+            document.body.appendChild(alert);
+
+            setTimeout(() => {
+                alert.style.opacity = '0';
+                alert.style.transition = 'opacity 0.5s';
+                setTimeout(() => alert.remove(), 500);
+            }, 3000);
+        }
+
+        // Form submission
+        form.addEventListener('submit', function(e) {
+            // Validate images
+            if (fileInput.files.length > 5) {
+                e.preventDefault();
+                showNotification('Faqat 5 ta rasm yuklash mumkin!', 'warning');
+                return;
+            }
+
+            // Disable submit button and show loading
+            submitBtn.disabled = true;
+            submitBtn.innerHTML = `
+                <span class="spinner-border spinner-border-sm me-2" role="status" aria-hidden="true"></span>
+                E'lon yuklanmoqda...
+            `;
+        });
+
+        // Form validation on input
+        document.querySelectorAll('.xbox-input, .xbox-textarea, .xbox-select').forEach(input => {
+            input.addEventListener('input', function() {
+                if (this.value.trim()) {
+                    this.style.borderColor = 'var(--xbox-green)';
+                } else {
+                    this.style.borderColor = 'var(--xbox-light-gray)';
+                }
+            });
+        });
+
+        // Auto-resize textarea
+        document.querySelectorAll('.xbox-textarea').forEach(textarea => {
+            textarea.addEventListener('input', function() {
+                this.style.height = 'auto';
+                this.style.height = (this.scrollHeight) + 'px';
+            });
+        });
+
+        // Initialize textarea height
+        document.querySelectorAll('.xbox-textarea').forEach(textarea => {
+            textarea.style.height = textarea.scrollHeight + 'px';
+        });
+    </script>
+</body>
+</html>

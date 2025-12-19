@@ -1,0 +1,608 @@
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>GameBazar Logosi</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #121212 0%, #1a1a2e 100%);
+            color: #e0e0e0;
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            padding: 20px;
+        }
+
+        .container {
+            max-width: 1200px;
+            width: 100%;
+            margin: 0 auto;
+            padding: 20px;
+        }
+
+        .back-btn {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            background: #1f1f1f;
+            border: 1px solid #107c10;
+            color: white;
+            padding: 8px 20px;
+            border-radius: 5px;
+            text-decoration: none;
+            transition: all 0.3s;
+            margin-bottom: 30px;
+        }
+
+        .back-btn:hover {
+            background: #107c10;
+        }
+
+        .header-section {
+            text-align: center;
+            margin-bottom: 40px;
+        }
+
+        .header-title {
+            font-size: 48px;
+            background: linear-gradient(45deg, #107c10, #7cd96b);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            margin-bottom: 20px;
+        }
+
+        .header-subtitle {
+            font-size: 18px;
+            color: #aaa;
+            max-width: 600px;
+            margin: 0 auto;
+            line-height: 1.6;
+        }
+
+        .image-wrapper {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            width: 100%;
+            margin: 40px 0;
+        }
+
+        .image-container {
+            position: relative;
+            max-width: 90%;
+            max-height: 70vh;
+            margin: 0 auto;
+            overflow: hidden;
+            border-radius: 15px;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.5);
+            border: 3px solid #107c10;
+            background: #1f1f1f;
+            padding: 20px;
+        }
+
+        .logo-image {
+            width: 100%;
+            height: auto;
+            max-height: 60vh;
+            object-fit: contain;
+            display: block;
+            transition: transform 0.3s ease;
+            cursor: zoom-in;
+            border-radius: 10px;
+        }
+
+        .logo-image.zoomed {
+            cursor: zoom-out;
+        }
+
+        .controls {
+            display: flex;
+            gap: 15px;
+            margin-top: 30px;
+            background: linear-gradient(145deg, #1f1f1f, #2d2d2d);
+            padding: 20px;
+            border-radius: 12px;
+            border: 1px solid #333;
+            align-items: center;
+            flex-wrap: wrap;
+            justify-content: center;
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.2);
+        }
+
+        .control-btn {
+            background: linear-gradient(135deg, #107c10, #0b4d05);
+            border: none;
+            color: white;
+            padding: 12px 20px;
+            border-radius: 8px;
+            cursor: pointer;
+            transition: all 0.3s;
+            font-size: 16px;
+            font-weight: 600;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            min-width: 140px;
+            justify-content: center;
+        }
+
+        .control-btn:hover {
+            background: linear-gradient(135deg, #0e6b0e, #084207);
+            transform: translateY(-2px);
+            box-shadow: 0 4px 8px rgba(0, 0, 0, 0.3);
+        }
+
+        .control-btn:active {
+            transform: translateY(0);
+        }
+
+        .zoom-info {
+            color: #7cd96b;
+            font-weight: bold;
+            font-size: 18px;
+            line-height: 1;
+            padding: 10px 20px;
+            background: rgba(16, 124, 16, 0.1);
+            border-radius: 8px;
+            border: 1px solid #107c10;
+            min-width: 80px;
+            text-align: center;
+        }
+
+        .social-links-section {
+            margin-top: 40px;
+            padding: 40px;
+            background: linear-gradient(135deg, #1a1a1a 0%, #121212 100%);
+            border-radius: 15px;
+            border-top: 2px solid #107c10;
+            text-align: center;
+            width: 100%;
+        }
+
+        .social-links-title {
+            color: #107c10;
+            margin-bottom: 30px;
+            font-size: 24px;
+        }
+
+        .social-buttons {
+            display: flex;
+            gap: 20px;
+            justify-content: center;
+            flex-wrap: wrap;
+        }
+
+        .social-btn {
+            display: inline-flex;
+            align-items: center;
+            gap: 12px;
+            padding: 15px 30px;
+            border-radius: 10px;
+            text-decoration: none;
+            font-weight: 600;
+            transition: all 0.3s ease;
+            box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+            font-size: 16px;
+            min-width: 200px;
+            justify-content: center;
+        }
+
+        .social-btn:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 6px 12px rgba(0, 0, 0, 0.2);
+        }
+
+        .gmail-btn {
+            background: linear-gradient(135deg, #ea4335, #d14836);
+            color: white;
+        }
+
+        .gmail-btn:hover {
+            background: linear-gradient(135deg, #d14836, #b03c2e);
+        }
+
+        .telegram-btn {
+            background: linear-gradient(135deg, #0088cc, #006699);
+            color: white;
+        }
+
+        .telegram-btn:hover {
+            background: linear-gradient(135deg, #006699, #005580);
+        }
+
+        .social-icon {
+            width: 24px;
+            height: 24px;
+        }
+
+        .image-meta {
+            margin-top: 30px;
+            color: #aaa;
+            font-size: 16px;
+            text-align: center;
+            padding: 20px;
+            background: linear-gradient(145deg, #1f1f1f, #2d2d2d);
+            border-radius: 10px;
+            border: 1px solid #333;
+            max-width: 600px;
+            margin-left: auto;
+            margin-right: auto;
+            line-height: 1.6;
+        }
+
+        .footer {
+            margin-top: 60px;
+            text-align: center;
+            padding-top: 30px;
+            border-top: 1px solid #333;
+            color: #777;
+            font-size: 14px;
+            width: 100%;
+        }
+
+        @keyframes fadeIn {
+            from {
+                opacity: 0;
+                transform: translateY(20px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .fade-in {
+            animation: fadeIn 0.6s ease-out;
+        }
+
+        @media (max-width: 768px) {
+            .container {
+                padding: 10px;
+            }
+
+            .header-title {
+                font-size: 36px;
+            }
+
+            .controls {
+                flex-direction: column;
+                align-items: stretch;
+            }
+
+            .control-btn {
+                width: 100%;
+            }
+
+            .social-buttons {
+                flex-direction: column;
+                align-items: center;
+            }
+
+            .social-btn {
+                width: 100%;
+                max-width: 300px;
+            }
+
+            .image-container {
+                padding: 10px;
+            }
+        }
+
+        @media (max-width: 480px) {
+            .header-title {
+                font-size: 28px;
+            }
+
+            .control-btn {
+                min-width: 100%;
+            }
+
+            .social-btn {
+                min-width: 100%;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <!-- Orqaga tugmasi -->
+        <a href="javascript:history.back()" class="back-btn fade-in">
+            ← Orqaga
+        </a>
+
+        <!-- Sarlavha -->
+        <div class="header-section fade-in">
+            <h1 class="header-title">GameBazar</h1>
+                        <div class="controls fade-in">
+                <button class="control-btn" onclick="zoomIn()" title="Kattalashtirish (Ctrl +)">
+                    <span>🔍+</span>
+                    <span>Kattalashtirish</span>
+                </button>
+                <button class="control-btn" onclick="zoomOut()" title="Kichiklashtirish (Ctrl -)">
+                    <span>🔍-</span>
+                    <span>Kichiklashtirish</span>
+                </button>
+                <button class="control-btn" onclick="resetZoom()" title="Asl o'lcham (Ctrl 0)">
+                    <span>⟲</span>
+                    <span>Asl o'lcham</span>
+                </button>
+                <button class="control-btn" onclick="downloadImage()" title="Yuklab olish">
+                    <span>⬇</span>
+                    <span>Yuklab olish</span>
+                </button>
+                <div class="zoom-info" id="zoomLevel">100%</div>
+            </div>
+
+        </div>
+
+        <!-- Rasm maydoni -->
+        <div class="image-wrapper">
+            <div class="image-container fade-in">
+                <img id="logoImage"
+                     src="/static/images/gamebazar.png"
+                     alt="GameBazar Logosi"
+                     class="logo-image"
+                     onload="imageLoaded()"
+                     onerror="imageError()">
+            </div>
+
+            <!-- Boshqaruv tugmalari -->
+
+            <!-- Rasm ma'lumotlari -->
+            <div class="image-meta fade-in" id="imageInfo">
+                Rasm yuklanmoqda...
+            </div>
+        </div>
+
+        <!-- Social media bog'lanishlar -->
+
+        <!-- Footer -->
+        <div class="footer">
+            <p>&copy; 2024 GameBazar. Barcha huquqlar himoyalangan.</p>
+            <p>O'yinlar dunyosiga xush kelibsiz!</p>
+        </div>
+    </div>
+
+    <script>
+        let currentScale = 1;
+        const logoImage = document.getElementById('logoImage');
+        const zoomLevel = document.getElementById('zoomLevel');
+        const imageInfo = document.getElementById('imageInfo');
+
+        // Rasm yuklanganda
+        function imageLoaded() {
+            console.log('Rasm muvaffaqiyatli yuklandi');
+
+            // Ma'lumotlarni ko'rsatish
+            const img = new Image();
+            img.src = logoImage.src;
+            img.onload = function() {
+                const sizeInKB = (this.naturalWidth * this.naturalHeight * 3 / 1024).toFixed(1);
+                imageInfo.innerHTML = `
+                    <strong>Rasm ma'lumotlari:</strong><br>
+                    O'lcham: ${this.naturalWidth}×${this.naturalHeight} piksel<br>
+                    Taxminiy hajm: ${sizeInKB} KB<br>
+                    Format: PNG (Transparent background)
+                `;
+            };
+
+            // Yuklash animatsiyasi
+            logoImage.style.opacity = '1';
+            logoImage.classList.add('fade-in');
+        }
+
+        // Rasm yuklanmaganida
+        function imageError() {
+            console.error('Rasm yuklanmadi');
+            imageInfo.innerHTML = '<span style="color: #ff6b6b;">❌ Rasm topilmadi! Iltimos, fayl mavjudligini tekshiring.</span>';
+            imageInfo.style.color = '#ff6b6b';
+        }
+
+        // Kattalashtirish
+        function zoomIn() {
+            if (currentScale < 3) {
+                currentScale += 0.25;
+                updateZoom();
+                showNotification("Kattalashtirildi");
+            }
+        }
+
+        // Kichiklashtirish
+        function zoomOut() {
+            if (currentScale > 0.5) {
+                currentScale -= 0.25;
+                updateZoom();
+                showNotification("Kichiklashtirildi");
+            }
+        }
+
+        // Asl o'lchamga qaytarish
+        function resetZoom() {
+            if (currentScale !== 1) {
+                currentScale = 1;
+                updateZoom();
+                showNotification("Asl o'lchamga qaytarildi");
+            }
+        }
+
+        // Zoom yangilash
+        function updateZoom() {
+            logoImage.style.transform = `scale(${currentScale})`;
+            logoImage.style.transformOrigin = 'center center';
+            zoomLevel.textContent = `${Math.round(currentScale * 100)}%`;
+
+            // Zoom holatiga qarab kursorni o'zgartirish
+            if (currentScale > 1) {
+                logoImage.classList.add('zoomed');
+                logoImage.style.cursor = 'zoom-out';
+            } else {
+                logoImage.classList.remove('zoomed');
+                logoImage.style.cursor = 'zoom-in';
+            }
+        }
+
+        // Rasmni bosganda zoom toggle
+        logoImage.addEventListener('click', function() {
+            if (currentScale === 1) {
+                currentScale = 2;
+                showNotification("2x kattalashtirildi");
+            } else {
+                currentScale = 1;
+                showNotification("Asl o'lcham");
+            }
+            updateZoom();
+        });
+
+        // Yuklab olish
+        function downloadImage() {
+            const link = document.createElement('a');
+            link.href = logoImage.src;
+            link.download = 'gamebazar_logo.png';
+            document.body.appendChild(link);
+            link.click();
+            document.body.removeChild(link);
+
+            // Xabar ko'rsatish
+            showNotification("Rasm yuklab olindi!", "success");
+        }
+
+        // Klaviatura boshqaruvi
+        document.addEventListener('keydown', function(e) {
+            switch(e.key) {
+                case '+':
+                case '=':
+                    if (e.ctrlKey) {
+                        e.preventDefault();
+                        zoomIn();
+                    }
+                    break;
+                case '-':
+                    if (e.ctrlKey) {
+                        e.preventDefault();
+                        zoomOut();
+                    }
+                    break;
+                case '0':
+                    if (e.ctrlKey) {
+                        e.preventDefault();
+                        resetZoom();
+                    }
+                    break;
+                case 'Escape':
+                    resetZoom();
+                    break;
+                case ' ':
+                    e.preventDefault();
+                    if (currentScale === 1) {
+                        currentScale = 2;
+                        showNotification("2x kattalashtirildi");
+                    } else {
+                        currentScale = 1;
+                        showNotification("Asl o'lcham");
+                    }
+                    updateZoom();
+                    break;
+            }
+        });
+
+        // Sichqoncha g'ildiragi bilan zoom
+        logoImage.addEventListener('wheel', function(e) {
+            if (e.ctrlKey) {
+                e.preventDefault();
+                if (e.deltaY < 0) {
+                    zoomIn();
+                } else {
+                    zoomOut();
+                }
+            }
+        }, { passive: false });
+
+        // Notification funksiyasi
+        function showNotification(message, type = "info") {
+            // Oldingi notificationni olib tashlash
+            const oldNotification = document.querySelector('.notification');
+            if (oldNotification) {
+                oldNotification.remove();
+            }
+
+            // Yangi notification yaratish
+            const notification = document.createElement('div');
+            notification.className = `notification ${type}`;
+            notification.textContent = message;
+            notification.style.cssText = `
+                position: fixed;
+                top: 20px;
+                right: 20px;
+                padding: 15px 25px;
+                border-radius: 8px;
+                background: ${type === "success" ? "#107c10" : "#2d7dd2"};
+                color: white;
+                font-weight: bold;
+                z-index: 10000;
+                animation: slideIn 0.3s ease-out;
+                box-shadow: 0 4px 12px rgba(0, 0, 0, 0.3);
+            `;
+
+            document.body.appendChild(notification);
+
+            // 3 soniyadan keyin olib tashlash
+            setTimeout(() => {
+                if (notification.parentNode) {
+                    notification.style.opacity = '0';
+                    notification.style.transform = 'translateX(100%)';
+                    notification.style.transition = 'all 0.3s ease';
+
+                    setTimeout(() => {
+                        if (notification.parentNode) {
+                            notification.parentNode.removeChild(notification);
+                        }
+                    }, 300);
+                }
+            }, 3000);
+        }
+
+        // CSS animation qo'shish
+        const style = document.createElement('style');
+        style.textContent = `
+            @keyframes slideIn {
+                from {
+                    transform: translateX(100%);
+                    opacity: 0;
+                }
+                to {
+                    transform: translateX(0);
+                    opacity: 1;
+                }
+            }
+        `;
+        document.head.appendChild(style);
+
+        // Boshlang'ich holat
+        window.addEventListener('load', function() {
+            logoImage.style.opacity = '0';
+            logoImage.style.transition = 'opacity 0.5s ease, transform 0.3s ease';
+
+            setTimeout(function() {
+                logoImage.style.opacity = '1';
+            }, 100);
+
+            // Yangi yuklangan rasm uchun
+            const img = new Image();
+            img.src = logoImage.src;
+            if (img.complete) {
+                imageLoaded();
+            }
+        });
+    </script>
+</body>
+</html>

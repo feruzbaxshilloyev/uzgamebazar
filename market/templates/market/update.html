@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+    <meta charset="UTF-8">
+    <title>Xabarni tahrirlash</title>
+    <style>
+        body {
+            background: #121212;
+            font-family: Arial, sans-serif;
+            color: white;
+            margin: 0;
+            padding: 20px;
+        }
+
+        .container {
+            max-width: 500px;
+            margin: 0 auto;
+            background: #1e1e1e;
+            padding: 20px;
+            border-radius: 12px;
+            box-shadow: 0 0 15px rgba(16,124,16,0.4);
+        }
+
+        h2 {
+            text-align: center;
+            color: #00ff6a;
+            margin-bottom: 20px;
+            font-weight: 600;
+        }
+
+        textarea {
+            width: 100%;
+            background: #121212;
+            border: 1px solid #107c10;
+            border-radius: 10px;
+            padding: 12px;
+            color: white;
+            font-size: 1rem;
+            resize: none;
+            height: 130px;
+            outline: none;
+            box-shadow: inset 0 0 5px #107c10;
+        }
+
+        .btns {
+            margin-top: 15px;
+            display: flex;
+            justify-content: space-between;
+        }
+
+        .btn {
+            padding: 10px 20px;
+            border-radius: 10px;
+            text-decoration: none;
+            font-weight: bold;
+            border: none;
+            cursor: pointer;
+        }
+
+        .save-btn {
+            background: #107c10;
+            color: white;
+        }
+
+        .save-btn:hover {
+            background: #0b4d05;
+        }
+
+        .cancel-btn {
+            background: #333;
+            color: white;
+        }
+
+        .cancel-btn:hover {
+            background: #555;
+        }
+
+    </style>
+</head>
+<body>
+
+<div class="container">
+    <h2>Xabarni tahrirlash</h2>
+
+    <form method="post">
+        {% csrf_token %}
+
+        <textarea name="mes" required>{{ message.mes }}</textarea>
+
+        <div class="btns">
+            <button type="submit" class="btn save-btn">Saqlash</button>
+            <a href="{% url 'post:chat' message.rec.id %}" class="btn cancel-btn">Bekor qilish</a>
+        </div>
+    </form>
+</div>
+
+</body>
+</html>

@@ -1,0 +1,312 @@
+{% load filter %}
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>GameBazar - E'lonlar ro'yxati</title>
+    <style>
+        body {
+            background: #121212;
+            color: white;
+            font-family: Arial, sans-serif;
+            margin: 20px;
+        }
+
+        .header {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+            margin-bottom: 30px;
+        }
+
+        .back-btn {
+            display: inline-block;
+            background: #1f1f1f;
+            border: 1px solid #107c10;
+            color: white;
+            padding: 8px 20px;
+            border-radius: 5px;
+            text-decoration: none;
+            transition: all 0.3s;
+        }
+
+        .back-btn:hover {
+            background: #0e6b0e;
+        }
+
+        h1 {
+            color: #107c10;
+            margin: 0;
+            text-align: center;
+            flex: 1;
+        }
+
+        .breadcrumb {
+            background: #1f1f1f;
+            border: 1px solid #107c10;
+            border-radius: 8px;
+            padding: 15px;
+            margin-bottom: 20px;
+            display: flex;
+            flex-wrap: wrap;
+            gap: 10px;
+            align-items: center;
+        }
+
+        .breadcrumb-label {
+            color: #ddd;
+            font-weight: bold;
+        }
+
+        .breadcrumb-link {
+            color: #7cd96b;
+            text-decoration: none;
+            padding: 5px 10px;
+            background: #2d2d2d;
+            border-radius: 5px;
+            border: 1px solid #444;
+            transition: all 0.3s;
+        }
+
+        .breadcrumb-link:hover {
+            background: #107c10;
+            color: white;
+        }
+
+        .breadcrumb-separator {
+            color: #888;
+        }
+
+        .filter-form {
+            background: #1f1f1f;
+            border: 1px solid #107c10;
+            border-radius: 10px;
+            padding: 20px;
+            margin-bottom: 30px;
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 15px;
+        }
+
+        .form-group {
+            margin-bottom: 15px;
+        }
+
+        .form-label {
+            display: block;
+            margin-bottom: 5px;
+            color: #ddd;
+            font-size: 14px;
+        }
+
+        .form-input, .form-select {
+            width: 100%;
+            padding: 10px;
+            background: #2d2d2d;
+            border: 1px solid #444;
+            border-radius: 5px;
+            color: white;
+            font-size: 16px;
+        }
+
+        .form-input:focus, .form-select:focus {
+            outline: none;
+            border-color: #107c10;
+        }
+
+        .submit-btn {
+            background: #107c10;
+            color: white;
+            border: none;
+            padding: 10px 20px;
+            border-radius: 5px;
+            cursor: pointer;
+            font-size: 16px;
+            font-weight: bold;
+            transition: all 0.3s;
+            width: 100%;
+        }
+
+        .submit-btn:hover {
+            background: #0e6b0e;
+        }
+
+        .grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+            gap: 20px;
+        }
+
+        .post-card {
+            background: #1f1f1f;
+            border: 1px solid #107c10;
+            border-radius: 10px;
+            padding: 20px;
+            transition: all 0.3s;
+            text-decoration: none;
+            color: white;
+            display: block;
+        }
+
+        .post-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 5px 15px rgba(16, 124, 16, 0.3);
+            border-color: #7cd96b;
+        }
+
+        .post-title {
+            color: #7cd96b;
+            margin: 0 0 10px 0;
+            font-size: 18px;
+        }
+
+        .post-info {
+            color: #ddd;
+            margin: 5px 0;
+        }
+
+        .detail-btn {
+            display: inline-block;
+            background: #107c10;
+            color: white;
+            border: none;
+            padding: 8px 16px;
+            border-radius: 5px;
+            text-decoration: none;
+            margin-top: 10px;
+            transition: all 0.3s;
+            font-size: 14px;
+        }
+
+        .detail-btn:hover {
+            background: #0e6b0e;
+        }
+
+        .empty-message {
+            text-align: center;
+            padding: 40px;
+            color: #888;
+            font-size: 18px;
+            grid-column: 1 / -1;
+        }
+
+        .price {
+            color: #7cd96b;
+            font-weight: bold;
+            font-size: 20px;
+        }
+
+        @media (max-width: 768px) {
+            .header {
+                flex-direction: column;
+                text-align: center;
+            }
+
+            .filter-form {
+                grid-template-columns: 1fr;
+            }
+
+            .grid {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+<body>
+
+<!-- Orqaga tugmasi va sarlavha -->
+<div class="header">
+    <a href="{% url 'acc:home' %}" class="back-btn">
+        ← Orqaga
+    </a>
+    <h1>GameBazar - E'lonlar</h1>
+</div>
+
+<!-- Breadcrumb -->
+<div class="breadcrumb">
+    <span class="breadcrumb-label">Kategoriyalar:</span>
+    {% if as %}
+        {% for i in as %}
+            <a href="{% url 'post:kategoriya_detail' i.id %}" class="breadcrumb-link">{{ i.name }}</a>
+            {% if not forloop.last %}
+                <span class="breadcrumb-separator">-</span>
+            {% endif %}
+        {% endfor %}
+    {% endif %}
+</div>
+
+<!-- Filtr formasi -->
+<form method="get" class="filter-form">
+    <!-- Qidiruv -->
+    <div class="form-group">
+        <label class="form-label">Qidiruv</label>
+        <input type="text"
+               name="q"
+               value="{{ request.GET.q }}"
+               class="form-input"
+               placeholder="Nomi bo'yicha qidirish...">
+    </div>
+
+    <!-- Kategoriya filter -->
+    <div class="form-group">
+        <label class="form-label">Reyting</label>
+        <select name="cat" class="form-select">
+            <option value="">Barcha o'yinlar</option>
+                {% for g in ass %}
+                <option value="{{ g }}"
+                        {% if request.GET.cat == g %}selected{% endif %}>
+                    {{ g }}
+                </option>
+                {% endfor %}
+        </select>
+    </div>
+
+    <!-- Tartiblash -->
+    <div class="form-group">
+        <label class="form-label">Tartiblash</label>
+        <select name="sort" class="form-select">
+            <option value="">Standart tartib</option>
+            <option value="price_asc" {% if request.GET.sort == 'price_asc' %}selected{% endif %}>
+                Narx (arzon → qimmat)
+            </option>
+            <option value="price_desc" {% if request.GET.sort == 'price_desc' %}selected{% endif %}>
+                Narx (qimmat → arzon)
+            </option>
+            <option value="new" {% if request.GET.sort == 'new' %}selected{% endif %}>
+                Eng yangi
+            </option>
+            <option value="old" {% if request.GET.sort == 'old' %}selected{% endif %}>
+                Eng eski
+            </option>
+        </select>
+    </div>
+
+    <!-- Filtrlash tugmasi -->
+    <div class="form-group">
+        <label class="form-label">&nbsp;</label>
+        <button type="submit" class="submit-btn">Filtrlash</button>
+    </div>
+</form>
+
+<!-- E'lonlar ro'yxati -->
+{% if posts %}
+    <div class="grid">
+        {% for post in posts %}
+            <a href="{% url 'post:post_detail' post.pk %}" class="post-card">
+                <h3 class="post-title">O'yin: {{ post.game }}</h3>
+                <p class="post-info"><strong>Rating:</strong> {{ post.rating }}</p>
+                <p class="post-info"><strong>Narx:</strong> <span class="price">{{ post.price|pp }} so'm</span></p>
+                <h6>{{ post.created|date:'d-m-Y H:i' }}</h6>
+                <div class="detail-btn">Batafsil ko'rish</div>
+            </a>
+        {% endfor %}
+    </div>
+{% else %}
+    <div class="empty-message">
+        Hozircha e'lon yo'q.
+    </div>
+{% endif %}
+
+</body>
+</html>

@@ -1,0 +1,677 @@
+{% load filter %}
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+    <meta charset="UTF-8">
+    <title>{{ u.username }} e'lonlari | GameBazar</title>
+
+    <!-- Bootstrap 5 CSS -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <!-- Bootstrap Icons -->
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.0/font/bootstrap-icons.css">
+
+    <style>
+        :root {
+            --xbox-green: #107C10;
+            --xbox-dark-green: #0E5A0E;
+            --xbox-black: #000000;
+            --xbox-dark-gray: #1A1A1A;
+            --xbox-gray: #333333;
+            --xbox-light-gray: #555555;
+            --xbox-white: #FFFFFF;
+            --xbox-accent: #7CD96B;
+            --xbox-blue: #00A4EF;
+            --xbox-red: #E81123;
+            --xbox-yellow: #FFC107;
+        }
+
+        body {
+            background: linear-gradient(135deg, var(--xbox-black) 0%, var(--xbox-dark-gray) 100%);
+            color: var(--xbox-white);
+            font-family: 'Segoe UI', 'Helvetica Neue', Arial, sans-serif;
+            min-height: 100vh;
+            padding-top: 20px;
+            padding-bottom: 20px;
+        }
+
+        /* Xbox Navigation */
+        .navbar-custom {
+            background: linear-gradient(135deg, var(--xbox-dark-gray) 0%, var(--xbox-gray) 100%);
+            border-bottom: 3px solid var(--xbox-green);
+            box-shadow: 0 4px 15px rgba(16, 124, 16, 0.2);
+            margin-bottom: 30px;
+        }
+
+        .xbox-btn {
+            background: linear-gradient(135deg, var(--xbox-green) 0%, var(--xbox-dark-green) 100%);
+            border: none;
+            color: var(--xbox-white);
+            padding: 10px 25px;
+            border-radius: 4px;
+            font-weight: 600;
+            transition: all 0.3s;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+            text-decoration: none;
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .xbox-btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 8px 20px rgba(16, 124, 16, 0.4);
+            color: var(--xbox-white);
+        }
+
+        .xbox-btn-outline {
+            background: transparent;
+            border: 2px solid var(--xbox-green);
+            color: var(--xbox-accent);
+        }
+
+        .xbox-btn-outline:hover {
+            background: var(--xbox-green);
+            color: var(--xbox-white);
+        }
+
+        /* Xbox Header */
+        .xbox-header {
+            text-align: center;
+            margin-bottom: 40px;
+            padding: 30px;
+            background: linear-gradient(135deg, var(--xbox-dark-gray) 0%, var(--xbox-gray) 100%);
+            border-radius: 15px;
+            border: 2px solid var(--xbox-green);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .xbox-header::before {
+            content: '';
+            position: absolute;
+            top: -50%;
+            right: -50%;
+            width: 200px;
+            height: 200px;
+            background: rgba(16, 124, 16, 0.1);
+            border-radius: 50%;
+        }
+
+        .user-avatar {
+            width: 80px;
+            height: 80px;
+            border-radius: 50%;
+            border: 3px solid var(--xbox-green);
+            margin-bottom: 20px;
+            background: var(--xbox-gray);
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 2rem;
+            color: var(--xbox-accent);
+        }
+
+        /* Xbox Filter Buttons */
+        .xbox-filters {
+            display: flex;
+            gap: 15px;
+            margin-bottom: 30px;
+            flex-wrap: wrap;
+            justify-content: center;
+        }
+
+        .filter-btn {
+            background: linear-gradient(135deg, var(--xbox-gray) 0%, var(--xbox-dark-gray) 100%);
+            border: 2px solid var(--xbox-light-gray);
+            color: var(--xbox-white);
+            padding: 12px 25px;
+            border-radius: 8px;
+            cursor: pointer;
+            transition: all 0.3s;
+            font-weight: 600;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+            min-width: 120px;
+            text-align: center;
+        }
+
+        .filter-btn:hover {
+            transform: translateY(-3px);
+            border-color: var(--xbox-green);
+            box-shadow: 0 5px 15px rgba(16, 124, 16, 0.3);
+        }
+
+        .filter-btn.active {
+            background: linear-gradient(135deg, var(--xbox-green) 0%, var(--xbox-dark-green) 100%);
+            border-color: var(--xbox-accent);
+            color: var(--xbox-white);
+            box-shadow: 0 0 20px rgba(16, 124, 16, 0.5);
+        }
+
+        /* Xbox Grid */
+        .xbox-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+            gap: 25px;
+            margin-top: 30px;
+        }
+
+        /* Xbox Game Card */
+        .xbox-card {
+            background: linear-gradient(135deg, var(--xbox-dark-gray) 0%, var(--xbox-gray) 100%);
+            border-radius: 15px;
+            border: 2px solid var(--xbox-light-gray);
+            overflow: hidden;
+            transition: all 0.3s;
+            position: relative;
+        }
+
+        .xbox-card:hover {
+            transform: translateY(-10px);
+            border-color: var(--xbox-green);
+            box-shadow: 0 15px 35px rgba(16, 124, 16, 0.4);
+        }
+
+        .xbox-card.active {
+            border-color: var(--xbox-green);
+        }
+
+        .xbox-card.inactive {
+            border-color: var(--xbox-red);
+            opacity: 0.8;
+        }
+
+        /* Card Image */
+        .card-image {
+            width: 100%;
+            height: 200px;
+            object-fit: cover;
+            border-bottom: 3px solid var(--xbox-green);
+            background: var(--xbox-black);
+        }
+
+        /* Card Status Badge */
+        .status-badge {
+            position: absolute;
+            top: 15px;
+            right: 15px;
+            background: linear-gradient(135deg, var(--xbox-green) 0%, var(--xbox-dark-green) 100%);
+            color: var(--xbox-white);
+            padding: 6px 15px;
+            border-radius: 20px;
+            font-size: 0.8rem;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+            box-shadow: 0 4px 10px rgba(0,0,0,0.3);
+            z-index: 2;
+        }
+
+        .status-badge.inactive {
+            background: linear-gradient(135deg, var(--xbox-red) 0%, #C8102E 100%);
+        }
+
+        /* Card Content */
+        .card-content {
+            padding: 20px;
+        }
+
+        .game-title {
+            color: var(--xbox-accent);
+            font-size: 1.3rem;
+            font-weight: 700;
+            margin-bottom: 10px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .game-title i {
+            color: var(--xbox-green);
+        }
+
+        .game-info {
+            display: flex;
+            justify-content: space-between;
+            margin: 15px 0;
+            padding: 10px 0;
+            border-top: 1px solid var(--xbox-light-gray);
+            border-bottom: 1px solid var(--xbox-light-gray);
+        }
+
+        .info-item {
+            text-align: center;
+        }
+
+        .info-label {
+            color: var(--xbox-accent);
+            font-size: 0.8rem;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+        }
+
+        .info-value {
+            color: var(--xbox-white);
+            font-size: 1.1rem;
+            font-weight: 700;
+            margin-top: 5px;
+        }
+
+        /* Price Section */
+        .price-section {
+            background: rgba(16, 124, 16, 0.1);
+            padding: 15px;
+            border-radius: 10px;
+            margin: 15px 0;
+            border: 1px solid var(--xbox-green);
+        }
+
+        .price-label {
+            color: var(--xbox-accent);
+            font-size: 0.9rem;
+            margin-bottom: 5px;
+        }
+
+        .price-value {
+            color: var(--xbox-white);
+            font-size: 1.8rem;
+            font-weight: 800;
+            background: linear-gradient(135deg, var(--xbox-accent), var(--xbox-green));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        /* Card Actions */
+        .card-actions {
+            display: flex;
+            gap: 10px;
+            margin-top: 20px;
+        }
+
+        .action-btn {
+            flex: 1;
+            padding: 12px;
+            border-radius: 8px;
+            border: none;
+            cursor: pointer;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+            transition: all 0.3s;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
+        }
+
+        .view-btn {
+            background: linear-gradient(135deg, var(--xbox-blue) 0%, #0078D7 100%);
+            color: var(--xbox-white);
+            text-decoration: none;
+        }
+
+        .view-btn:hover {
+            background: linear-gradient(135deg, #0078D7 0%, #0066B3 100%);
+            color: var(--xbox-white);
+            transform: translateY(-2px);
+        }
+
+        .edit-btn {
+            background: linear-gradient(135deg, var(--xbox-yellow) 0%, #E6A800 100%);
+            color: var(--xbox-black);
+            text-decoration: none;
+        }
+
+        .edit-btn:hover {
+            background: linear-gradient(135deg, #E6A800 0%, #CC9600 100%);
+            color: var(--xbox-black);
+            transform: translateY(-2px);
+        }
+
+        .delete-btn {
+            background: linear-gradient(135deg, var(--xbox-red) 0%, #C8102E 100%);
+            color: var(--xbox-white);
+            text-decoration: none;
+        }
+
+        .delete-btn:hover {
+            background: linear-gradient(135deg, #C8102E 0%, #A80D25 100%);
+            color: var(--xbox-white);
+            transform: translateY(-2px);
+        }
+
+        /* Empty State */
+        .empty-state {
+            text-align: center;
+            padding: 60px 20px;
+            background: linear-gradient(135deg, var(--xbox-dark-gray) 0%, var(--xbox-gray) 100%);
+            border-radius: 15px;
+            border: 2px dashed var(--xbox-green);
+            margin-top: 40px;
+        }
+
+        .empty-icon {
+            font-size: 4rem;
+            color: var(--xbox-green);
+            margin-bottom: 20px;
+        }
+
+        /* Xbox Footer */
+        .xbox-footer {
+            background: linear-gradient(135deg, var(--xbox-dark-gray) 0%, var(--xbox-black) 100%);
+            border-top: 3px solid var(--xbox-green);
+            padding: 30px 0;
+            margin-top: 50px;
+        }
+
+        .xbox-logo {
+            font-size: 1.5rem;
+            font-weight: 800;
+            color: var(--xbox-green);
+            text-transform: uppercase;
+            letter-spacing: 2px;
+        }
+
+        /* Responsive */
+        @media (max-width: 768px) {
+            .xbox-grid {
+                grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
+                gap: 20px;
+            }
+
+            .xbox-filters {
+                flex-direction: column;
+                align-items: stretch;
+            }
+
+            .filter-btn {
+                width: 100%;
+            }
+
+            .card-actions {
+                flex-direction: column;
+            }
+        }
+
+        /* Custom Scrollbar */
+        ::-webkit-scrollbar {
+            width: 12px;
+        }
+
+        ::-webkit-scrollbar-track {
+            background: var(--xbox-dark-gray);
+        }
+
+        ::-webkit-scrollbar-thumb {
+            background: var(--xbox-green);
+            border-radius: 6px;
+        }
+
+        ::-webkit-scrollbar-thumb:hover {
+            background: var(--xbox-accent);
+        }
+    </style>
+</head>
+<body>
+    <!-- Xbox Navigation -->
+    <nav class="navbar navbar-expand-lg navbar-custom navbar-dark rounded">
+        <div class="container">
+            <a class="navbar-brand fw-bold d-flex align-items-center" href="/">
+4                <span class="xbox-logo">GameBazar</span>
+            </a>
+            <div>
+                <a href="{% url 'post:uprof' u.id %}" class="xbox-btn">
+                    <i class="bi bi-arrow-left me-2"></i> Profilga qaytish
+                </a>
+                <a href="/" class="xbox-btn xbox-btn-outline ms-3">
+                    <i class="bi bi-house-door me-2"></i> Bosh sahifa
+                </a>
+            </div>
+        </div>
+    </nav>
+
+    <div class="container">
+        <!-- Xbox Header -->
+        <div class="xbox-header">
+            <div class="user-avatar">
+                <i class="bi bi-person-fill"></i>
+            </div>
+            <h1 class="display-6 fw-bold mb-3" style="color: var(--xbox-accent);">
+                {{ u.username }} e'lonlari
+            </h1>
+            <p class="mb-0" style="color: var(--xbox-blue);">
+                <i class="bi bi-info-circle me-2"></i>
+                Jami: <strong>{{ posts.count }}</strong> ta e'lon
+            </p>
+        </div>
+
+        <!-- Xbox Filter Buttons -->
+        <div class="xbox-filters">
+            <button class="filter-btn active" onclick="filterPosts('all')">
+                <i class="bi bi-grid-fill me-2"></i> Barchasi
+            </button>
+            <button class="filter-btn" onclick="filterPosts('active')">
+                <i class="bi bi-check-circle-fill me-2"></i> Faol
+            </button>
+            <button class="filter-btn" onclick="filterPosts('inactive')">
+                <i class="bi bi-x-circle-fill me-2"></i> Nofaol
+            </button>
+        </div>
+
+        <!-- Xbox Grid -->
+        {% if posts %}
+        <div class="xbox-grid">
+            {% for post in posts %}
+            <div class="xbox-card {% if post.is_active %}active{% else %}inactive{% endif %}"
+                 data-status="{% if post.is_active %}active{% else %}inactive{% endif %}">
+
+                <!-- Status Badge -->
+                <div class="status-badge {% if not post.is_active %}inactive{% endif %}">
+                    {% if post.is_active %}
+                    <i class="bi bi-check-circle me-1"></i> Faol
+                    {% else %}
+                    <i class="bi bi-x-circle me-1"></i> Nofaol
+                    {% endif %}
+                </div>
+
+                <!-- Card Image -->
+                <a href="{% url 'post:post_detail' post.id %}">
+                    {% if post.images.first %}
+                    <img src="{{ post.images.first.image.url }}" alt="{{ post.game }}" class="card-image">
+                    {% else %}
+                    <div class="card-image d-flex align-items-center justify-content-center"
+                         style="background: linear-gradient(135deg, var(--xbox-gray), var(--xbox-dark-gray));">
+                        <i class="bi bi-controller" style="font-size: 4rem; color: var(--xbox-green);"></i>
+                    </div>
+                    {% endif %}
+                </a>
+
+                <!-- Card Content -->
+                <div class="card-content">
+                    <!-- Game Title -->
+                    <h3 class="game-title">
+                        <i class="bi bi-joystick"></i>
+                        {{ post.game }}
+                    </h3>
+
+                    <!-- Game Info -->
+                    <div class="game-info">
+                        <div class="info-item">
+                            <div class="info-label">Rating</div>
+                            <div class="info-value">{{ post.rating }}</div>
+                        </div>
+
+                    </div>
+
+                    <!-- Price Section -->
+                    <div class="price-section">
+                        <div class="price-label">Narx</div>
+                        <div class="price-value">{{ post.price|pp }} so'm</div>
+                    </div>
+
+                    <!-- Additional Info -->
+                    <div style="color: var(--xbox-accent); font-size: 0.9rem; margin-top: 10px;">
+                        <i class="bi bi-calendar me-1"></i>
+                        {{ post.created_at|date:"d.m.Y" }}
+                    </div>
+
+                    <!-- Card Actions -->
+                    <div class="card-actions">
+                        <a href="{% url 'post:post_detail' post.id %}" class="action-btn view-btn">
+                            <i class="bi bi-eye"></i> Ko'rish
+                        </a>
+                        {% if user == post.user %}
+                        <a href="{% url 'post:post_edit' post.id %}" class="action-btn edit-btn">
+                            <i class="bi bi-pencil"></i> Tahrirlash
+                        </a>
+                        <a href="{% url 'post:post_delete' post.id %}" class="action-btn delete-btn">
+                            <i class="bi bi-trash"></i> O'chirish
+                        </a>
+                        {% endif %}
+                    </div>
+                </div>
+            </div>
+            {% endfor %}
+        </div>
+        {% else %}
+        <!-- Empty State -->
+        <div class="empty-state">
+            <div class="empty-icon">
+                <i class="bi bi-controller"></i>
+            </div>
+            <h3 style="color: var(--xbox-accent); margin-bottom: 15px;">
+                Hech qanday e'lon topilmadi
+            </h3>
+            <p style="color: var(--xbox-white); opacity: 0.8; max-width: 500px; margin: 0 auto 25px;">
+                {{ u.username }} hali hech qanday e'lon joylamagan.
+                Birinchi bo'lib e'lon joylashingiz mumkin!
+            </p>
+            <a href="{% url 'post:create' %}" class="xbox-btn" style="font-size: 1.1rem;">
+                <i class="bi bi-plus-circle me-2"></i> Yangi e'lon qo'shish
+            </a>
+        </div>
+        {% endif %}
+    </div>
+
+    <!-- Xbox Footer -->
+    <footer class="xbox-footer">
+        <div class="container">
+            <div class="row align-items-center">
+                <div class="col-md-4 mb-4 mb-md-0">
+                    <div class="d-flex align-items-center">
+                            <div>
+                            <h3 class="xbox-logo mb-2">GameBazar</h3>
+                            <p class="mb-0" style="color: var(--xbox-accent);">
+                                O'yin accountlari platformasi
+                            </p>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-md-4 mb-4 mb-md-0 text-center">
+                    <p class="mb-0" style="color: var(--xbox-accent);">
+                        <i class="bi bi-info-circle me-2"></i>
+                        Jami e'lonlar: <strong>{{ posts.count }}</strong>
+                    </p>
+                </div>
+                <div class="col-md-4 text-center text-md-end">
+                    <p class="mb-0" style="color: var(--xbox-accent);">
+                        © 2024 GameBazar. Barcha huquqlar himoyalangan.
+                    </p>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Bootstrap JS -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+
+    <script>
+        // Xbox Filter Function
+        function filterPosts(status) {
+            // Update active filter button
+            document.querySelectorAll('.filter-btn').forEach(btn => {
+                btn.classList.remove('active');
+            });
+            event.target.classList.add('active');
+
+            // Filter cards
+            const cards = document.querySelectorAll('.xbox-card');
+            cards.forEach(card => {
+                if (status === 'all') {
+                    card.style.display = 'block';
+                    setTimeout(() => {
+                        card.style.opacity = '1';
+                        card.style.transform = 'translateY(0)';
+                    }, 100);
+                } else {
+                    if (card.dataset.status === status) {
+                        card.style.display = 'block';
+                        setTimeout(() => {
+                            card.style.opacity = '1';
+                            card.style.transform = 'translateY(0)';
+                        }, 100);
+                    } else {
+                        card.style.opacity = '0';
+                        card.style.transform = 'translateY(20px)';
+                        setTimeout(() => {
+                            card.style.display = 'none';
+                        }, 300);
+                    }
+                }
+            });
+
+            // Show empty state if no cards visible
+            const visibleCards = Array.from(cards).filter(card =>
+                card.style.display !== 'none' && card.style.opacity !== '0'
+            );
+
+            const emptyState = document.querySelector('.empty-state');
+            if (emptyState && visibleCards.length === 0) {
+                emptyState.style.display = 'block';
+            }
+        }
+
+        // Card hover effects
+        document.querySelectorAll('.xbox-card').forEach(card => {
+            card.addEventListener('mouseenter', function() {
+                if (this.style.display !== 'none') {
+                    this.style.transform = 'translateY(-10px) scale(1.02)';
+                }
+            });
+
+            card.addEventListener('mouseleave', function() {
+                if (this.style.display !== 'none') {
+                    this.style.transform = 'translateY(0) scale(1)';
+                }
+            });
+        });
+
+        // Initialize with all posts visible
+        document.addEventListener('DOMContentLoaded', function() {
+            filterPosts('all');
+
+            // Add animation to cards on load
+            const cards = document.querySelectorAll('.xbox-card');
+            cards.forEach((card, index) => {
+                card.style.opacity = '0';
+                card.style.transform = 'translateY(30px)';
+                setTimeout(() => {
+                    card.style.transition = 'opacity 0.5s, transform 0.5s';
+                    card.style.opacity = '1';
+                    card.style.transform = 'translateY(0)';
+                }, index * 100);
+            });
+        });
+
+        // Confirm delete
+        document.querySelectorAll('.delete-btn').forEach(btn => {
+            btn.addEventListener('click', function(e) {
+                if (!confirm('Haqiqatan ham bu e\'lonni o\'chirmoqchimisiz?')) {
+                    e.preventDefault();
+                }
+            });
+        });
+    </script>
+</body>
+</html>

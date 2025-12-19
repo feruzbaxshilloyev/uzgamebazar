@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Profilni o‘zgartirish</title>
+    <style>
+        body {
+            background-color: #121212;
+            color: #fff;
+            font-family: Arial, sans-serif;
+            padding: 20px;
+        }
+        .form-container {
+            max-width: 500px;
+            margin: 0 auto;
+            background-color: #1f1f1f;
+            border: 1px solid #107c10;
+            border-radius: 10px;
+            padding: 30px;
+        }
+        h2 {
+            text-align: center;
+            color: #107c10;
+            margin-bottom: 25px;
+        }
+        label {
+            display: block;
+            margin-bottom: 8px;
+            font-weight: bold;
+        }
+        input[type="text"],
+        textarea,
+        input[type="file"] {
+            width: 100%;
+            padding: 8px;
+            margin-bottom: 15px;
+            border-radius: 6px;
+            border: 1px solid #555;
+            background-color: #2a2a2a;
+            color: white;
+            resize: vertical;
+        }
+        textarea {
+            min-height: 80px;
+        }
+        button {
+            background-color: #107c10;
+            color: white;
+            border: none;
+            padding: 12px 20px;
+            width: 100%;
+            font-size: 16px;
+            border-radius: 6px;
+            cursor: pointer;
+            font-weight: bold;
+            transition: background-color 0.3s ease;
+        }
+        button:hover {
+            background-color: #0b5a07;
+        }
+        .cancel-link {
+            display: block;
+            margin-top: 15px;
+            text-align: center;
+            color: #107c10;
+            text-decoration: none;
+            font-weight: bold;
+        }
+        .cancel-link:hover {
+            text-decoration: underline;
+        }
+    </style>
+</head>
+<body>
+    <div class="form-container">
+        <h2>Profilni o‘zgartirish</h2>
+        <form method="POST" enctype="multipart/form-data">
+            {% csrf_token %}
+
+            <label for="id_name">Ism</label>
+            {{ form.name }}
+
+            <label for="id_soname">Familiya</label>
+            {{ form.soname }}
+
+            <label for="id_description">Tavsif</label>
+            {{ form.description }}
+
+            <label for="id_contact">Kontakt</label>
+            {{ form.contact }}
+
+            <label for="id_image">Rasm</label>
+            {{ form.image }}
+
+            <button type="submit">Saqlash</button>
+        </form>
+        <a href="{% url 'acc:profile' %}" class="cancel-link">Bekor qilish</a>
+    </div>
+</body>
+</html>

@@ -1,0 +1,108 @@
+{% load static %}
+
+{% block title %}{{ title }} - GameBazar{% endblock %}
+
+{% block content %}
+<div class="container py-5">
+    <div class="row">
+        <div class="col-lg-10 mx-auto">
+            <div class="card shadow">
+                <div class="card-header bg-dark text-white">
+                    <h1 class="h3 mb-0">❓ {{ title }}</h1>
+                </div>
+                <div class="card-body">
+                    <div class="row mb-4">
+                        <div class="col-md-8">
+                            <div class="input-group">
+                                <input type="text" class="form-control" placeholder="Qanday yordam kerak?" id="helpSearch">
+                                <button class="btn btn-primary" type="button">Qidirish</button>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="row mb-5">
+                        {% for category in categories %}
+                        <div class="col-md-3 mb-3">
+                            <div class="card h-100 text-center hover-shadow">
+                                <div class="card-body">
+                                    <div class="display-4 mb-3">{{ category.icon }}</div>
+                                    <h5>{{ category.name }}</h5>
+                                </div>
+                            </div>
+                        </div>
+                        {% endfor %}
+                    </div>
+                    
+                    <div class="row">
+                        <div class="col-md-6">
+                            <div class="card mb-3">
+                                <div class="card-header bg-light">
+                                    <h5 class="mb-0">📋 Tezkor qo'llanmalar</h5>
+                                </div>
+                                <div class="card-body">
+                                    <div class="list-group list-group-flush">
+                                        <a href="#" class="list-group-item list-group-item-action">
+                                            Hisob qanday ochiladi?
+                                        </a>
+                                        <a href="#" class="list-group-item list-group-item-action">
+                                            Account qanday sotiladi?
+                                        </a>
+                                        <a href="#" class="list-group-item list-group-item-action">
+                                            To'lov usullari
+                                        </a>
+                                        <a href="#" class="list-group-item list-group-item-action">
+                                            Xavfsizlik maslahatlari
+                                        </a>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <div class="col-md-6">
+                            <div class="card">
+                                <div class="card-header bg-light">
+                                    <h5 class="mb-0">📞 Aloqa usullari</h5>
+                                </div>
+                                <div class="card-body">
+                                    <div class="d-flex align-items-center mb-3">
+                                        <i class="bi bi-envelope fs-4 me-3"></i>
+                                        <div>
+                                            <h6>Elektron pochta</h6>
+                                            <p class="mb-0">baxshilloyevferuz23@gmail.com</p>
+                                        </div>
+                                    </div>
+                                    
+                                    <div class="d-flex align-items-center mb-3">
+                                        <i class="bi bi-telephone fs-4 me-3"></i>
+                                        <div>
+                                            <h6>Telefon raqam</h6>
+                                            <p class="mb-0">+998 (90) 451-45-51</p>
+                                        </div>
+                                    </div>
+                                    
+                                    <div class="d-flex align-items-center">
+                                        <i class="bi bi-clock fs-4 me-3"></i>
+                                        <div>
+                                            <h6>Ish vaqti</h6>
+                                            <p class="mb-0">Har kuni 9:00 - 21:00</p>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<script>
+document.getElementById('helpSearch').addEventListener('keyup', function(e) {
+    if (e.key === 'Enter') {
+        // Qidiruv funksiyasi
+        alert('Qidiruv funksiyasi ishlaydi!');
+    }
+});
+</script>
+{% endblock %}

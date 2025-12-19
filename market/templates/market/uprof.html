@@ -1,0 +1,809 @@
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>{{ user_profile.name }} {{ user_profile.soname }} - Profil | GameBazar</title>
+
+    <!-- Bootstrap 5 CSS -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <!-- Bootstrap Icons -->
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.0/font/bootstrap-icons.css">
+
+    <style>
+        :root {
+            --xbox-green: #107C10;
+            --xbox-dark-green: #0E5A0E;
+            --xbox-black: #000000;
+            --xbox-dark-gray: #1A1A1A;
+            --xbox-gray: #333333;
+            --xbox-light-gray: #555555;
+            --xbox-white: #FFFFFF;
+            --xbox-accent: #7CD96B;
+            --xbox-blue: #00A4EF;
+            --xbox-red: #E81123;
+            --xbox-yellow: #FFC107;
+        }
+
+        body {
+            background: linear-gradient(135deg, var(--xbox-black) 0%, var(--xbox-dark-gray) 100%);
+            color: var(--xbox-white);
+            font-family: 'Segoe UI', 'Helvetica Neue', Arial, sans-serif;
+            min-height: 100vh;
+            padding-top: 20px;
+            padding-bottom: 20px;
+            overflow-x: hidden;
+        }
+
+        /* Xbox Navigation */
+        .navbar-custom {
+            background: linear-gradient(135deg, var(--xbox-dark-gray) 0%, var(--xbox-gray) 100%);
+            border-bottom: 3px solid var(--xbox-green);
+            box-shadow: 0 4px 15px rgba(16, 124, 16, 0.2);
+        }
+
+        .xbox-btn {
+            background: linear-gradient(135deg, var(--xbox-green) 0%, var(--xbox-dark-green) 100%);
+            border: none;
+            color: var(--xbox-white);
+            padding: 10px 25px;
+            border-radius: 4px;
+            font-weight: 600;
+            transition: all 0.3s;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .xbox-btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 8px 20px rgba(16, 124, 16, 0.4);
+            color: var(--xbox-white);
+        }
+
+        .xbox-btn::after {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(255,255,255,0.2), transparent);
+            transition: left 0.5s;
+        }
+
+        .xbox-btn:hover::after {
+            left: 100%;
+        }
+
+        /* Xbox Profile Container */
+        .profile-container {
+            max-width: 1000px;
+            margin: 40px auto;
+            padding: 0 15px;
+        }
+
+        /* Xbox Header */
+        .xbox-header {
+            background: linear-gradient(135deg, var(--xbox-dark-gray) 0%, var(--xbox-gray) 100%);
+            border-radius: 12px 12px 0 0;
+            padding: 40px 30px;
+            position: relative;
+            overflow: hidden;
+            border-left: 5px solid var(--xbox-green);
+            border-top: 5px solid var(--xbox-green);
+            border-right: 5px solid var(--xbox-green);
+        }
+
+        .xbox-header::before {
+            content: '';
+            position: absolute;
+            top: -50%;
+            right: -50%;
+            width: 200px;
+            height: 200px;
+            background: rgba(16, 124, 16, 0.1);
+            border-radius: 50%;
+        }
+
+        /* Xbox Avatar */
+        .xbox-avatar {
+            width: 160px;
+            height: 160px;
+            border-radius: 50%;
+            object-fit: cover;
+            border: 5px solid var(--xbox-green);
+            box-shadow: 0 0 30px rgba(16, 124, 16, 0.5);
+            margin-bottom: 25px;
+            background: var(--xbox-dark-gray);
+            padding: 5px;
+        }
+
+        /* Xbox Badges */
+        .xbox-badge {
+            display: inline-block;
+            background: linear-gradient(135deg, var(--xbox-green) 0%, var(--xbox-dark-green) 100%);
+            color: var(--xbox-white);
+            padding: 6px 18px;
+            border-radius: 20px;
+            font-size: 0.85rem;
+            margin: 5px;
+            font-weight: 600;
+            letter-spacing: 0.5px;
+            border: 1px solid rgba(255,255,255,0.1);
+        }
+
+        .xbox-badge.premium {
+            background: linear-gradient(135deg, #FFC107 0%, #E6A800 100%);
+            color: var(--xbox-black);
+        }
+
+        /* Xbox Card */
+        .xbox-card {
+            background: linear-gradient(135deg, var(--xbox-dark-gray) 0%, var(--xbox-gray) 100%);
+            border-radius: 12px;
+            border: 2px solid var(--xbox-green);
+            overflow: hidden;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.5);
+            margin-bottom: 30px;
+            transition: transform 0.3s;
+        }
+
+        .xbox-card:hover {
+            transform: translateY(-5px);
+        }
+
+        /* Xbox Section */
+        .xbox-section {
+            padding: 30px;
+            border-bottom: 2px solid var(--xbox-light-gray);
+            background: rgba(26, 26, 26, 0.8);
+        }
+
+        .xbox-section:last-child {
+            border-bottom: none;
+        }
+
+        /* Xbox Section Title */
+        .xbox-title {
+            color: var(--xbox-green);
+            font-size: 1.4rem;
+            margin-bottom: 25px;
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            font-weight: 700;
+            border-bottom: 2px solid var(--xbox-green);
+            padding-bottom: 10px;
+        }
+
+        .xbox-title i {
+            font-size: 1.6rem;
+            color: var(--xbox-accent);
+        }
+
+        /* Xbox Stats Grid */
+        .xbox-stats {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 20px;
+            margin: 30px 0;
+        }
+
+        .xbox-stat {
+            background: linear-gradient(135deg, var(--xbox-gray) 0%, var(--xbox-dark-gray) 100%);
+            border-radius: 10px;
+            padding: 25px 20px;
+            text-align: center;
+            border: 2px solid var(--xbox-light-gray);
+            transition: all 0.3s;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .xbox-stat:hover {
+            border-color: var(--xbox-green);
+            transform: scale(1.05);
+        }
+
+        .xbox-stat::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 4px;
+            background: var(--xbox-green);
+        }
+
+        .stat-value {
+            font-size: 2.8rem;
+            font-weight: 800;
+            margin-bottom: 10px;
+            background: linear-gradient(135deg, var(--xbox-white), var(--xbox-accent));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            text-shadow: 0 2px 10px rgba(16, 124, 16, 0.3);
+        }
+
+        .stat-label {
+            color: var(--xbox-accent);
+            font-size: 0.9rem;
+            font-weight: 600;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+
+        /* Xbox Progress Bar */
+        .xbox-progress {
+            margin: 40px 0;
+        }
+
+        .progress-label {
+            display: flex;
+            justify-content: space-between;
+            margin-bottom: 12px;
+            color: var(--xbox-accent);
+            font-weight: 600;
+        }
+
+        .xbox-progress-bar {
+            height: 20px;
+            background: var(--xbox-gray);
+            border-radius: 10px;
+            overflow: hidden;
+            border: 2px solid var(--xbox-light-gray);
+            position: relative;
+        }
+
+        .xbox-progress-fill {
+            height: 100%;
+            background: linear-gradient(90deg, var(--xbox-red), var(--xbox-yellow), var(--xbox-green));
+            border-radius: 10px;
+            transition: width 1s cubic-bezier(0.4, 0, 0.2, 1);
+            position: relative;
+        }
+
+        .progress-text {
+            position: absolute;
+            right: 15px;
+            top: 50%;
+            transform: translateY(-50%);
+            color: var(--xbox-white);
+            font-weight: 800;
+            font-size: 14px;
+            text-shadow: 0 2px 4px rgba(0,0,0,0.8);
+        }
+
+        /* Xbox Description Box */
+        .xbox-description {
+            background: linear-gradient(135deg, var(--xbox-gray) 0%, var(--xbox-dark-gray) 100%);
+            padding: 25px;
+            border-radius: 10px;
+            line-height: 1.8;
+            border: 2px solid var(--xbox-light-gray);
+            color: #DDDDDD;
+        }
+
+        /* Xbox Contact Info */
+        .xbox-contact {
+            background: linear-gradient(135deg, rgba(16, 124, 16, 0.2), rgba(0, 164, 239, 0.2));
+            border-radius: 10px;
+            padding: 25px;
+            margin: 20px 0;
+            border: 2px solid var(--xbox-green);
+        }
+
+        /* Xbox Action Buttons */
+        .xbox-actions {
+            display: flex;
+            gap: 20px;
+            flex-wrap: wrap;
+            justify-content: center;
+            margin: 40px 0;
+        }
+
+        .btn-xbox-green {
+            background: linear-gradient(135deg, var(--xbox-green) 0%, var(--xbox-dark-green) 100%);
+            border: 2px solid var(--xbox-accent);
+            color: var(--xbox-white);
+            padding: 15px 35px;
+            border-radius: 6px;
+            font-weight: 700;
+            transition: all 0.3s;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            min-width: 200px;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .btn-xbox-green:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 10px 25px rgba(16, 124, 16, 0.5);
+            color: var(--xbox-white);
+        }
+
+        .btn-xbox-red {
+            background: linear-gradient(135deg, var(--xbox-red) 0%, #C8102E 100%);
+            border: 2px solid #FF4D4D;
+        }
+
+        .btn-xbox-blue {
+            background: linear-gradient(135deg, var(--xbox-blue) 0%, #0078D7 100%);
+            border: 2px solid #6CBFFF;
+        }
+
+        /* Xbox Quick Links */
+        .xbox-quick-links {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 20px;
+            margin-top: 30px;
+        }
+
+        .quick-link-card {
+            background: linear-gradient(135deg, var(--xbox-gray) 0%, var(--xbox-dark-gray) 100%);
+            border-radius: 10px;
+            padding: 25px;
+            text-align: center;
+            border: 2px solid var(--xbox-light-gray);
+            transition: all 0.3s;
+            text-decoration: none;
+            color: var(--xbox-white);
+        }
+
+        .quick-link-card:hover {
+            border-color: var(--xbox-green);
+            transform: translateY(-5px);
+            text-decoration: none;
+            color: var(--xbox-white);
+        }
+
+        .quick-link-card i {
+            font-size: 2.5rem;
+            color: var(--xbox-green);
+            margin-bottom: 15px;
+        }
+
+        /* Xbox Footer */
+        .xbox-footer {
+            background: linear-gradient(135deg, var(--xbox-dark-gray) 0%, var(--xbox-black) 100%);
+            border-top: 3px solid var(--xbox-green);
+            padding: 30px 0;
+            margin-top: 50px;
+        }
+
+        .xbox-logo {
+            font-size: 1.5rem;
+            font-weight: 800;
+            color: var(--xbox-green);
+            text-transform: uppercase;
+            letter-spacing: 2px;
+        }
+
+        .footer-links a {
+            color: var(--xbox-accent);
+            text-decoration: none;
+            margin: 0 15px;
+            font-weight: 600;
+            transition: color 0.3s;
+        }
+
+        .footer-links a:hover {
+            color: var(--xbox-white);
+            text-decoration: underline;
+        }
+
+        /* Xbox Animations */
+        @keyframes xboxGlow {
+            0%, 100% { box-shadow: 0 0 20px rgba(16, 124, 16, 0.5); }
+            50% { box-shadow: 0 0 40px rgba(16, 124, 16, 0.8); }
+        }
+
+        .xbox-avatar {
+            animation: xboxGlow 3s infinite;
+        }
+
+        /* Responsive Design */
+        @media (max-width: 768px) {
+            .profile-container {
+                margin: 20px auto;
+                padding: 0 10px;
+            }
+
+            .xbox-actions {
+                flex-direction: column;
+                align-items: center;
+            }
+
+            .btn-xbox-green {
+                width: 100%;
+                min-width: unset;
+            }
+
+            .xbox-stats {
+                grid-template-columns: 1fr;
+            }
+
+            .xbox-quick-links {
+                grid-template-columns: 1fr;
+            }
+
+            .xbox-header {
+                padding: 30px 20px;
+            }
+
+            .xbox-avatar {
+                width: 120px;
+                height: 120px;
+            }
+        }
+
+        /* Xbox Scrollbar */
+        ::-webkit-scrollbar {
+            width: 12px;
+        }
+
+        ::-webkit-scrollbar-track {
+            background: var(--xbox-dark-gray);
+        }
+
+        ::-webkit-scrollbar-thumb {
+            background: var(--xbox-green);
+            border-radius: 6px;
+        }
+
+        ::-webkit-scrollbar-thumb:hover {
+            background: var(--xbox-accent);
+        }
+    </style>
+</head>
+<body>
+    <!-- Xbox Navigation -->
+    <nav class="navbar navbar-expand-lg navbar-custom navbar-dark mb-5">
+        <div class="container">
+            <a class="navbar-brand fw-bold d-flex align-items-center" href="/">
+                    <span class="xbox-logo">GameBazar</span>
+            </a>
+            <div>
+                <a href="{% url 'acc:home' %}" class="xbox-btn">
+                    <i class="bi bi-arrow-left me-2"></i> Ortga
+                </a>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Messages -->
+    {% if messages %}
+    <div class="container profile-container">
+        {% for message in messages %}
+        <div class="alert alert-{{ message.tags }} xbox-section"
+             style="background: {% if message.tags == 'success' %}rgba(16, 124, 16, 0.2){% else %}rgba(232, 17, 35, 0.2){% endif %};
+                    border-color: {% if message.tags == 'success' %}var(--xbox-green){% else %}var(--xbox-red){% endif %};">
+            <div class="d-flex align-items-center">
+                {% if message.tags == 'success' %}
+                <i class="bi bi-check-circle-fill me-3" style="color: var(--xbox-green); font-size: 1.8rem;"></i>
+                {% elif message.tags == 'error' %}
+                <i class="bi bi-exclamation-circle-fill me-3" style="color: var(--xbox-red); font-size: 1.8rem;"></i>
+                {% endif %}
+                <div>
+                    <strong class="fs-5">{{ message }}</strong>
+                </div>
+            </div>
+        </div>
+        {% endfor %}
+    </div>
+    {% endif %}
+
+    <div class="container profile-container">
+        <!-- Xbox Profile Header -->
+        <div class="xbox-card">
+            <div class="xbox-header text-center">
+                <!-- Xbox Avatar -->
+                {% if user_profile.image %}
+                <img src="{{ user_profile.image.url }}" alt="Profil rasmi" class="xbox-avatar">
+                {% else %}
+                <img src="https://ui-avatars.com/api/?name={{ user_profile.name }}+{{ user_profile.soname }}&background=107C10&color=fff&size=160&bold=true&font-size=0.5"
+                     alt="Profil rasmi" class="xbox-avatar">
+                {% endif %}
+
+                <!-- Name and Username -->
+                <h1 class="display-5 fw-bold mb-2 text-uppercase" style="color: var(--xbox-accent);">
+                    {{ user_profile.name }} {{ user_profile.soname }}
+                </h1>
+
+                {% if user_profile.user.username %}
+                <p class="mb-3 fs-4" style="color: var(--xbox-blue);">
+                    <i class="bi bi-at"></i> {{ user_profile.user.username }}
+                </p>
+                {% endif %}
+
+                <!-- Xbox Badges -->
+                <div class="mt-4">
+                    {% if user_profile.name and user_profile.soname and user_profile.image and user_profile.description and user_profile.contact %}
+
+                    <span class="xbox-badge">
+                        <i>+</i> Tasdiqlangan foydalanuvchi
+                    </span>
+                    {% else %}
+                    <span class="xbox-badge">
+                        <i class="bi bi-minus"> -</i> Tasdiqlanmagangan foydalanuvchi
+                    </span>
+                    {% endif %}
+                    {% if cl >= 85 %}
+                    <span class="xbox-badge premium">
+                        <i class="bi bi-award me-2"></i> Yuqori ishonchlilik
+                    </span>
+                    {% elif cl >= 60 %}
+                    <span class="xbox-badge">
+                        <i class="bi bi-shield-check me-2"></i> O'rtacha ishonchlilik
+                    </span>
+                                        {% else %}
+
+                    <span class="xbox-badge">
+                        <i class="bi bi-shield-check me-2"></i> Past ishonchlilik
+                    </span>
+                    {% endif %}
+                    <span class="xbox-badge">
+                        <i class="bi bi-joystick me-2"></i> {{ user_profile.like|add:user_profile.report }} kishi baholagan
+                    </span>
+                </div>
+            </div>
+
+            <!-- Xbox Stats Section -->
+            <div class="xbox-section">
+                <h2 class="xbox-title">
+                    <i class="bi bi-trophy"></i> Statistika
+                </h2>
+
+                <div class="xbox-stats">
+                    <div class="xbox-stat">
+                        <div class="stat-value">{{ user_profile.like }}</div>
+                        <div class="stat-label">Ijobiy</div>
+                    </div>
+
+                    <div class="xbox-stat">
+                        <div class="stat-value">{{ user_profile.report }}</div>
+                        <div class="stat-label">Salbiy</div>
+                    </div>
+
+                    <div class="xbox-stat">
+                        <div class="stat-value">{{ cl }}%</div>
+                        <div class="stat-label">Ishonch</div>
+                    </div>
+                </div>
+
+                <!-- Xbox Progress Bar -->
+                <div class="xbox-progress">
+                    <div class="progress-label">
+                        <span>Ishonchlilik darajasi</span>
+                        <span>{{ cl }}%</span>
+                    </div>
+                    <div class="xbox-progress-bar">
+                        <div class="xbox-progress-fill" id="xboxProgress" style="width: {{ cl }}%;">
+                            <span class="progress-text">{{ cl }}%</span>
+                        </div>
+                    </div>
+                    <div class="d-flex justify-content-between mt-2">
+                        <small style="color: var(--xbox-red);">Past</small>
+                        <small style="color: var(--xbox-yellow);">O'rtacha</small>
+                        <small style="color: var(--xbox-green);">Yuqori</small>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Xbox About Section -->
+            <div class="xbox-section">
+                <h2 class="xbox-title">
+                    <i class="bi bi-person-badge"></i> Profil ma'lumotlari
+                </h2>
+
+                <div class="xbox-description">
+                    {% if user_profile.description %}
+                    <p class="mb-0">{{ user_profile.description|linebreaks }}</p>
+                    {% else %}
+                    <div class="text-center py-4">
+                        <i class="bi bi-info-circle" style="font-size: 3rem; color: var(--xbox-light-gray);"></i>
+                        <p class="mt-3 mb-0" style="color: var(--xbox-light-gray);">
+                            Foydalanuvchi hali profil ma'lumotlarini to'ldirmagan
+                        </p>
+                    </div>
+                    {% endif %}
+                </div>
+            </div>
+
+            <!-- Xbox Contact Section -->
+            <div class="xbox-section">
+                <h2 class="xbox-title">
+                    <i class="bi bi-chat-left-text"></i> Aloqa
+                </h2>
+
+                {% if user_profile.contact %}
+                <div class="xbox-contact">
+                    <div class="d-flex align-items-center">
+                        <i class="bi bi-telephone-fill me-4" style="font-size: 2.5rem; color: var(--xbox-green);"></i>
+                        <div>
+                            <h4 class="mb-2" style="color: var(--xbox-accent);">Bog'lanish uchun:</h4>
+                            <p class="mb-0 fs-4 fw-bold">{{ user_profile.contact }}</p>
+                        </div>
+                    </div>
+                </div>
+                {% else %}
+                <div class="text-center py-4">
+                    <i class="bi bi-telephone-x" style="font-size: 3rem; color: var(--xbox-light-gray);"></i>
+                    <p class="mt-3 mb-0" style="color: var(--xbox-light-gray);">
+                        Aloqa ma'lumotlari ko'rsatilmagan
+                    </p>
+                </div>
+                {% endif %}
+            </div>
+
+            <!-- Xbox Feedback Section -->
+            <div class="xbox-section">
+                <h2 class="xbox-title">
+                    <i class="bi bi-stars"></i> Baholash
+                </h2>
+                <p class="text-center mb-4" style="color: var(--xbox-accent);">
+                    Ushbu foydalanuvchi haqida o'z fikringizni bildiring
+                </p>
+
+                <div class="xbox-actions">
+                    <!-- Positive Feedback -->
+                    <form method="post" action="{% url 'post:profile_like' user_profile.id %}" class="d-inline">
+                        {% csrf_token %}
+                        <button type="submit" class="btn-xbox-green">
+                            <i class="bi bi-hand-thumbs-up-fill me-2"></i> Ijobiy
+                        </button>
+                    </form>
+
+                    <!-- Negative Feedback -->
+                    <form method="post" action="{% url 'post:profile_report' user_profile.id %}" class="d-inline">
+                        {% csrf_token %}
+                        <button type="submit" class="btn-xbox-green btn-xbox-red">
+                            <i class="bi bi-flag-fill me-2"></i> Shikoyat
+                        </button>
+                    </form>
+                </div>
+            </div>
+
+            <!-- Xbox Quick Links -->
+            <div class="xbox-section">
+                <h2 class="xbox-title">
+                    <i class="bi bi-link-45deg"></i> Tezkor havolalar
+                </h2>
+
+                <div class="xbox-quick-links">
+                    <a href="{% url 'post:uposts' user_profile.user.id %}" class="quick-link-card">
+                        <i class="bi bi-list-ul"></i>
+                        <h4 class="mt-3 mb-2">E'lonlar</h4>
+                        <p class="mb-0" style="color: var(--xbox-accent);">Foydalanuvchi e'lonlarini ko'rish</p>
+                    </a>
+
+                    <a href="{% url 'post:comment' user_profile.id %}" class="quick-link-card">
+                        <i class="bi bi-chat-left-text"></i>
+                        <h4 class="mt-3 mb-2">Izohlar</h4>
+                        <p class="mb-0" style="color: var(--xbox-accent);">Fikr-mulohazalarni ko'rish</p>
+                    </a>
+
+                    <a href="{% url 'chat:chat_detail' user_profile.user.id %}" class="quick-link-card">
+                        <i class="bi bi-chat-dots-fill"></i>
+                        <h4 class="mt-3 mb-2">Xabar</h4>
+                        <p class="mb-0" style="color: var(--xbox-accent);">Xabar yuborish</p>
+                    </a>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Xbox Footer -->
+    <footer class="xbox-footer">
+        <div class="container">
+            <div class="row align-items-center">
+                <div class="col-md-4 mb-4 mb-md-0">
+                    <div class="d-flex align-items-center">
+                        <div>
+                            <h3 class="xbox-logo mb-2">GameBazar</h3>
+                            <p class="mb-0" style="color: var(--xbox-accent);">
+                                O'yin accountlari platformasi
+                            </p>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-md-4 mb-4 mb-md-0 text-center">
+                    <div class="footer-links">
+                        <a href="/terms">Foydalanish shartlari</a>
+                        <a href="/privacy">Maxfiylik</a>
+                        <a href="/help">Yordam</a>
+                    </div>
+                </div>
+                <div class="col-md-4 text-center text-md-end">
+                    <p class="mb-2">
+                        <i class="bi bi-envelope me-2" style="color: var(--xbox-green);"></i>
+                        baxshilloyevferuz23@gmail.com
+                    </p>
+                    <p class="mb-0">
+                        <i class="bi bi-telephone me-2" style="color: var(--xbox-green);"></i>
+                        +998 (90) 451-45-51
+                    </p>
+                </div>
+            </div>
+            <hr style="border-color: var(--xbox-green); margin: 30px 0;">
+            <div class="text-center">
+                <p class="mb-0" style="color: var(--xbox-accent);">
+                    © 2024 GameBazar. Barcha huquqlar himoyalangan.
+                </p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Bootstrap JS -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+
+    <script>
+        // Xbox Progress Bar Animation
+        document.addEventListener('DOMContentLoaded', function() {
+            const progressBar = document.getElementById('xboxProgress');
+            const finalWidth = progressBar.style.width;
+            progressBar.style.width = '0%';
+
+            setTimeout(() => {
+                progressBar.style.transition = 'width 1.5s cubic-bezier(0.4, 0, 0.2, 1)';
+                progressBar.style.width = finalWidth;
+            }, 300);
+        });
+
+        // Xbox Button Animation
+        document.querySelectorAll('.btn-xbox-green').forEach(button => {
+            button.addEventListener('mouseenter', function() {
+                this.style.transform = 'translateY(-5px) scale(1.05)';
+            });
+
+            button.addEventListener('mouseleave', function() {
+                this.style.transform = 'translateY(0) scale(1)';
+            });
+        });
+
+        // Xbox Form Submission Animation
+        document.querySelectorAll('form').forEach(form => {
+            form.addEventListener('submit', function(e) {
+                const button = this.querySelector('button[type="submit"]');
+                if (button) {
+                    const originalHTML = button.innerHTML;
+                    button.innerHTML = '<i class="bi bi-arrow-clockwise spin me-2"></i>Yuborilmoqda...';
+                    button.disabled = true;
+
+                    // Add spinning animation
+                    const spinIcon = button.querySelector('.spin');
+                    if (spinIcon) {
+                        spinIcon.style.animation = 'spin 1s linear infinite';
+                    }
+
+                    setTimeout(() => {
+                        button.innerHTML = originalHTML;
+                        button.disabled = false;
+                    }, 3000);
+                }
+            });
+        });
+
+        // Add CSS for spin animation
+        const style = document.createElement('style');
+        style.textContent = `
+            @keyframes spin {
+                0% { transform: rotate(0deg); }
+                100% { transform: rotate(360deg); }
+            }
+
+            .spin {
+                display: inline-block;
+                animation: spin 1s linear infinite;
+            }
+        `;
+        document.head.appendChild(style);
+    </script>
+</body>
+</html>

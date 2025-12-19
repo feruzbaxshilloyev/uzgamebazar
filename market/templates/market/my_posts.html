@@ -1,0 +1,207 @@
+{% load filter %}
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+    <meta charset="UTF-8">
+    <title>Mening e'lonlarim</title>
+    <style>
+        body {
+            background:#121212;
+            color:white;
+            font-family: Arial;
+        }
+        .filter-buttons {
+            display:flex;
+            gap:15px;
+            margin-bottom:20px;
+            padding:10px 0;
+        }
+        .filter-btn {
+            background:#1f1f1f;
+            border:1px solid #107c10;
+            color:white;
+            padding:8px 20px;
+            border-radius:5px;
+            cursor:pointer;
+            transition:all 0.3s;
+        }
+        .filter-btn.active {
+            background:#107c10;
+            font-weight:bold;
+        }
+        .filter-btn:hover {
+            background:#0e6b0e;
+        }
+        .grid {
+            display:grid;
+            grid-template-columns: repeat(auto-fill, minmax(220px,1fr));
+            gap:20px;
+        }
+        .card {
+            background:#1f1f1f;
+            border:1px solid #107c10;
+            border-radius:10px;
+            padding:10px;
+            position:relative;
+        }
+        .card img {
+            width:100%;
+            height:160px;
+            object-fit:cover;
+            border-radius:8px;
+        }
+        .price {
+            color:#7cd96b;
+            font-weight:bold;
+            margin:10px 0;
+        }
+        .status-badge {
+            position:absolute;
+            top:10px;
+            right:10px;
+            background:#107c10;
+            color:white;
+            padding:3px 8px;
+            border-radius:3px;
+            font-size:12px;
+        }
+        .status-badge.inactive {
+            background:#666;
+        }
+        .card-actions {
+            display:flex;
+            gap:10px;
+            margin-top:15px;
+            padding-top:10px;
+            border-top:1px solid #333;
+        }
+        .action-btn {
+            flex:1;
+            padding:6px 12px;
+            border-radius:5px;
+            border:none;
+            cursor:pointer;
+            font-weight:bold;
+            transition:all 0.3s;
+        }
+        .edit-btn {
+            background:#2d7dd2;
+            color:white;
+        }
+        .edit-btn:hover {
+            background:#1a6dc1;
+        }
+        .delete-btn {
+            background:#d9534f;
+            color:white;
+        }
+        .delete-btn:hover {
+            background:#c9302c;
+        }
+        h4 {
+            margin:8px 0;
+        }
+    </style>
+</head>
+<body>
+
+<h2>Mening e'lonlarim</h2>
+<!-- Orqaga tugmasini sarlavhadan oldin qo'shing -->
+<div style="margin-bottom: 20px;">
+    <a href="{% url 'acc:profile' %}" style="
+        display: inline-block;
+        background: #1f1f1f;
+        border: 1px solid #107c10;
+        color: white;
+        padding: 8px 20px;
+        border-radius: 5px;
+        text-decoration: none;
+        transition: all 0.3s;
+    ">
+        ← Orqaga
+    </a>
+</div>
+
+<!-- Filtr tugmalari -->
+<div class="filter-buttons">
+    <button class="filter-btn active" onclick="filterPosts('all')">Barchasi</button>
+    <button class="filter-btn" onclick="filterPosts('active')">Faol</button>
+    <button class="filter-btn" onclick="filterPosts('inactive')">Faol emas</button>
+</div>
+
+<div class="grid">
+{% for post in posts %}
+    <div class="card" data-status="{{ post.is_active|yesno:'active,inactive' }}">
+        <!-- Status badge -->
+        <div class="status-badge {% if not post.is_active %}inactive{% endif %}">
+            {% if post.is_active %}Faol{% else %}Faol emas{% endif %}
+        </div>
+
+        <a href="{% url 'post:post_detail' post.id %}" style="text-decoration:none;color:white;">
+            {% if post.images.first %}
+                <img src="{{ post.images.first.image.url }}">
+            {% else %}
+                <img src="https://via.placeholder.com/300x200?text=No+Image">
+            {% endif %}
+
+            <h4>O'yin: {{ post.game }}</h4>
+            <h4>Rating: {{ post.rating }}</h4>
+            <div class="price">Narx: {{ post.price|pp }} so'm</div>
+        </a>
+
+        <!-- Tahrirlash va o'chirish tugmalari -->
+        <div class="card-actions">
+            <button class="action-btn edit-btn" onclick="window.location.href='{% url 'post:edit_post' post.id %}'">
+                Tahrirlash
+            </button>
+            {% if post.is_active %}
+            <button class="action-btn delete-btn" onclick="deletePost('{{ post.id }}')">
+                O'chirish
+            </button>
+            {% endif %}
+        </div>
+    </div>
+{% empty %}
+    <p>E'lon yo'q</p>
+{% endfor %}
+</div>
+
+<script>
+    // Filtr funksiyasi
+    function filterPosts(status) {
+        // Filtr tugmalarini aktiv qilish
+        document.querySelectorAll('.filter-btn').forEach(btn => {
+            btn.classList.remove('active');
+        });
+        event.target.classList.add('active');
+
+        // E'lonlarni filtr qilish
+        const cards = document.querySelectorAll('.card');
+        cards.forEach(card => {
+            if (status === 'all') {
+                card.style.display = 'block';
+            } else {
+                if (card.dataset.status === status) {
+                    card.style.display = 'block';
+                } else {
+                    card.style.display = 'none';
+                }
+            }
+        });
+    }
+
+    // O'chirish funksiyasi
+    function deletePost(postId) {
+        if (confirm('Haqiqatan ham bu e\'lonni o\'chirmoqchimisiz?')) {
+            window.location.href = `/post/delete/${postId}/`;
+        }
+    }
+
+    // Dastlabki yuklanishda filtrni 'all' holatida ko'rsatish
+    document.addEventListener('DOMContentLoaded', function() {
+        filterPosts('all');
+    });
+</script>
+
+</body>
+</html>

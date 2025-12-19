@@ -1,0 +1,575 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+    <meta charset="UTF-8">
+    <title>{{ user_profile.name }} - Profil</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            background: #121212;
+            color: white;
+            font-family: Arial, sans-serif;
+            padding: 20px;
+        }
+
+        .container {
+            max-width: 800px;
+            margin: 0 auto;
+        }
+
+        /* Header */
+        .header {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+            margin-bottom: 30px;
+        }
+
+        .back-btn {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            background: #1f1f1f;
+            border: 1px solid #107c10;
+            color: white;
+            padding: 8px 20px;
+            border-radius: 5px;
+            text-decoration: none;
+            transition: all 0.3s;
+        }
+
+        .back-btn:hover {
+            background: #0e6b0e;
+        }
+
+        h1 {
+            color: #107c10;
+            margin: 0;
+        }
+
+        /* Profil ma'lumotlari */
+        .profile-info {
+            background: #1f1f1f;
+            border: 2px solid #107c10;
+            border-radius: 10px;
+            padding: 25px;
+            margin-bottom: 30px;
+        }
+
+        .profile-header {
+            display: flex;
+            align-items: center;
+            gap: 20px;
+            margin-bottom: 20px;
+        }
+
+        .profile-avatar {
+            width: 80px;
+            height: 80px;
+            border-radius: 50%;
+            object-fit: cover;
+            border: 3px solid #107c10;
+        }
+
+        .profile-name {
+            font-size: 24px;
+            color: #7cd96b;
+        }
+
+        .profile-username {
+            color: #888;
+            font-size: 14px;
+            margin-top: 5px;
+        }
+
+        /* Izohlar bo'limi */
+        .comments-section {
+            background: #1f1f1f;
+            border-radius: 10px;
+            padding: 25px;
+            border: 2px solid #333;
+        }
+
+        .section-title {
+            color: #7cd96b;
+            margin-bottom: 25px;
+            font-size: 22px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .section-title::before {
+            content: "💬";
+            font-size: 18px;
+        }
+
+        /* Izoh qoldirish formasi */
+        .comment-form-container {
+            background: #2d2d2d;
+            border-radius: 8px;
+            padding: 20px;
+            margin-bottom: 30px;
+            border: 1px solid #444;
+        }
+
+        .form-group {
+            margin-bottom: 15px;
+        }
+
+        .comment-textarea {
+            width: 100%;
+            padding: 15px;
+            background: #1f1f1f;
+            border: 1px solid #444;
+            border-radius: 8px;
+            color: white;
+            font-size: 16px;
+            resize: vertical;
+            min-height: 100px;
+            font-family: inherit;
+        }
+
+        .comment-textarea:focus {
+            outline: none;
+            border-color: #107c10;
+        }
+
+        .form-options {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-top: 15px;
+        }
+
+        .anonymous-label {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            color: #888;
+            cursor: pointer;
+            font-size: 14px;
+        }
+
+        .anonymous-label input[type="checkbox"] {
+            width: 18px;
+            height: 18px;
+            accent-color: #107c10;
+        }
+
+        .submit-btn {
+            background: #107c10;
+            color: white;
+            border: none;
+            padding: 10px 25px;
+            border-radius: 5px;
+            cursor: pointer;
+            font-size: 16px;
+            font-weight: bold;
+            transition: all 0.3s;
+        }
+
+        .submit-btn:hover {
+            background: #0e6b0e;
+        }
+
+        /* Izohlar ro'yxati */
+        .comments-list {
+            margin-top: 20px;
+        }
+
+        .comment-item {
+            display: flex;
+            gap: 15px;
+            padding: 20px;
+            margin-bottom: 15px;
+            background: #2d2d2d;
+            border-radius: 10px;
+            border: 1px solid #444;
+            transition: all 0.3s;
+        }
+
+        .comment-item:hover {
+            border-color: #555;
+            transform: translateY(-2px);
+        }
+
+        .comment-item.anonymous {
+            background: #262626;
+        }
+
+        .comment-avatar {
+            width: 45px;
+            height: 45px;
+            border-radius: 50%;
+            object-fit: cover;
+            border: 2px solid #444;
+            flex-shrink: 0;
+        }
+
+        .comment-avatar.anonymous {
+            filter: brightness(0.7);
+            border-color: #666;
+        }
+
+        .comment-content {
+            flex: 1;
+        }
+
+        .comment-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 8px;
+        }
+
+        .comment-author {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .author-name {
+            color: #7cd96b;
+            font-weight: bold;
+            text-decoration: none;
+        }
+
+        .author-name:hover {
+            color: #107c10;
+        }
+
+        .anonymous-badge {
+            background: #444;
+            color: #aaa;
+            font-size: 11px;
+            padding: 2px 8px;
+            border-radius: 10px;
+            font-weight: normal;
+        }
+
+        .comment-time {
+            color: #666;
+            font-size: 12px;
+        }
+
+        .comment-text {
+            color: #ddd;
+            line-height: 1.5;
+            font-size: 15px;
+            word-break: break-word;
+        }
+
+        .no-comments {
+            text-align: center;
+            padding: 40px;
+            color: #888;
+            font-size: 16px;
+            background: #2d2d2d;
+            border-radius: 8px;
+            border: 1px dashed #444;
+        }
+
+        /* Xabarlar */
+        .messages {
+            margin-bottom: 20px;
+        }
+
+        .alert {
+            padding: 15px;
+            border-radius: 5px;
+            margin-bottom: 10px;
+            border-left: 4px solid;
+        }
+
+        .alert-success {
+            background: rgba(124, 217, 107, 0.1);
+            border-color: #7cd96b;
+            color: #7cd96b;
+        }
+
+        .alert-error {
+            background: rgba(255, 107, 107, 0.1);
+            border-color: #ff6b6b;
+            color: #ff6b6b;
+        }
+
+        /* Stats */
+        .stats-container {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 15px;
+            margin: 25px 0;
+        }
+
+        .stat-box {
+            text-align: center;
+            padding: 15px;
+            background: #2d2d2d;
+            border-radius: 8px;
+            border: 1px solid #333;
+        }
+
+        .stat-label {
+            color: #888;
+            font-size: 14px;
+            margin-bottom: 5px;
+        }
+
+        .stat-value {
+            font-size: 24px;
+            font-weight: bold;
+        }
+
+        .stat-positive {
+            color: #7cd96b;
+        }
+
+        .stat-negative {
+            color: #ff6b6b;
+        }
+
+        .stat-neutral {
+            color: #2d7dd2;
+        }
+
+        @media (max-width: 768px) {
+            .container {
+                padding: 10px;
+            }
+
+            .header {
+                flex-direction: column;
+                text-align: center;
+                gap: 10px;
+            }
+
+            .stats-container {
+                grid-template-columns: 1fr;
+            }
+
+            .comment-item {
+                flex-direction: column;
+                gap: 10px;
+            }
+
+            .comment-avatar {
+                width: 40px;
+                height: 40px;
+            }
+
+            .comment-header {
+                flex-direction: column;
+                align-items: flex-start;
+                gap: 5px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <!-- Orqaga tugmasi -->
+        <div class="header">
+            <a href="{% url 'post:post_list' %}" class="back-btn">
+                ← Orqaga
+            </a>
+            <h1>Foydalanuvchi profili</h1>
+        </div>
+
+        <!-- Xabarlar -->
+        <div class="messages">
+            {% if messages %}
+                {% for message in messages %}
+                    <div class="alert alert-{{ message.tags }}">
+                        {{ message }}
+                    </div>
+                {% endfor %}
+            {% endif %}
+        </div>
+
+        <!-- Profil ma'lumotlari -->
+        <div class="profile-info">
+            <div class="profile-header">
+                {% if receiver.image %}
+                    <img src="{{ receiver.image.url }}" alt="Profil rasmi" class="profile-avatar">
+                {% else %}
+                    <img src="https://via.placeholder.com/80?text=Profil" alt="Profil rasmi" class="profile-avatar">
+                {% endif %}
+
+                <div>
+                    <div class="profile-name">{{ receiver.name }} {{ receiver.soname }}</div>
+                    {% if receiver.user.username %}
+                        <div class="profile-username">@{{ receiver.user.username }}</div>
+                    {% endif %}
+                </div>
+            </div>
+
+            <!-- Kontakt -->
+            {% if receiver.contact %}
+                <div style="color: #ddd; margin-bottom: 15px;">
+                    <strong>Kontakt:</strong> {{ receiver.contact }}
+                </div>
+            {% endif %}
+
+            <!-- Tavsif -->
+            {% if receiver.description %}
+                <div style="color: #bbb; line-height: 1.6;">
+                    {{ receiver.description }}
+                </div>
+            {% endif %}
+        </div>
+
+        <!-- Statistika -->
+        <div class="stats-container">
+            <div class="stat-box">
+                <div class="stat-label">Ijobiy baholar</div>
+                <div class="stat-value stat-positive">{{ receiver.like }}</div>
+            </div>
+
+            <div class="stat-box">
+                <div class="stat-label">Salbiy baholar</div>
+                <div class="stat-value stat-negative">{{ receiver.report }}</div>
+            </div>
+
+            <div class="stat-box">
+                <div class="stat-label">Ishonchlilik</div>
+                <div class="stat-value stat-neutral">{{ cl }}%</div>
+            </div>
+        </div>
+
+        <!-- Izohlar bo'limi -->
+        <div class="comments-section">
+            <h2 class="section-title">Foydalanuvchi izohlari</h2>
+
+            <!-- Izoh qoldirish formasi -->
+            <div class="comment-form-container">
+                <form method="post" action="{% url 'post:comment' receiver.id %}">
+                    {% csrf_token %}
+                    <div class="form-group">
+                        <textarea name="comment"
+                                  class="comment-textarea"
+                                  placeholder="Ushbu foydalanuvchi haqida izohingizni yozing..."
+                                  maxlength="200"
+                                  required></textarea>
+                    </div>
+
+                    <div class="form-options">
+                        <label class="anonymous-label">
+                            <input type="checkbox" name="anonymous">
+                            <span>Anonim izoh yuborish</span>
+                        </label>
+
+                        <button type="submit" class="submit-btn">
+                            Izoh qoldirish
+                        </button>
+                    </div>
+                </form>
+            </div>
+
+            <!-- Izohlar ro'yxati -->
+            <div class="comments-list">
+                {% if coms %}
+                    {% for comment in coms %}
+                        <div class="comment-item {% if comment.is_anonymous %}anonymous{% endif %}">
+                            <!-- Avatar -->
+                            {% if comment.is_anonymous %}
+                                <img src="{% static 'images/anonim.avif' %}"
+                                     alt="Anonim"
+                                     class="comment-avatar anonymous">
+                            {% elif comment.sender.image %}
+                                <img src="{{ comment.sender.image.url }}"
+                                     alt="{{ comment.sender.name }}"
+                                     class="comment-avatar">
+                            {% else %}
+                                <img src="{% static 'images/default.png' %}"
+                                     alt="Anonim"
+                                     class="comment-avatar anonymous">
+                            {% endif %}
+
+                            <!-- Kontent -->
+                            <div class="comment-content">
+                                <div class="comment-header">
+                                    <div class="comment-author">
+                                        {% if comment.is_anonymous %}
+                                            <span class="author-name">Anonim</span>
+                                            <span class="anonymous-badge">Anonim</span>
+                                        {% else %}
+                                            <a href="{% url 'post:uprof' comment.sender.id %}"
+                                               class="author-name">
+                                                {% if comment.sender == receiver %}
+                                            <span class="anonymous-badge">Ega</span>
+                                                {% endif %}
+                                                {{ comment.sender.name }}
+
+                                            </a>
+                                        {% endif %}
+                                    </div>
+
+                                    <div class="comment-time">
+                                        {{ comment.created|date:"d-m-Y H:i" }}
+                                    </div>
+                                </div>
+
+                                <div class="comment-text">
+                                    {{ comment.message }}
+                                </div>
+                            </div>
+                        </div>
+                    {% endfor %}
+                {% else %}
+                    <div class="no-comments">
+                        Hozircha izohlar yo'q. Birinchi izoh qoldiruvchi siz bo'ling!
+                    </div>
+                {% endif %}
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // Sana formatini o'zbek tilida ko'rsatish
+        document.addEventListener('DOMContentLoaded', function() {
+            const monthNamesUZ = [
+                'Yanvar', 'Fevral', 'Mart', 'Aprel',
+                'May', 'Iyun', 'Iyul', 'Avgust',
+                'Sentabr', 'Oktabr', 'Noyabr', 'Dekabr'
+            ];
+
+            // Barcha sana elementlarini formatlash
+            document.querySelectorAll('.comment-time').forEach(element => {
+                const dateText = element.textContent.trim();
+
+                // Django date formatidan o'zbek tiliga o'tkazish
+                if (dateText.match(/^\d{2}-\d{2}-\d{4} \d{2}:\d{2}$/)) {
+                    const parts = dateText.split(' ');
+                    const dateParts = parts[0].split('-');
+                    const timeParts = parts[1];
+
+                    const day = dateParts[0];
+                    const month = parseInt(dateParts[1]) - 1;
+                    const year = dateParts[2];
+
+                    element.textContent = `${day}-${monthNamesUZ[month].toLowerCase()} ${year}, ${timeParts}`;
+                }
+            });
+
+            // Izoh formasi submit bo'lganda
+            const commentForm = document.querySelector('form');
+            if (commentForm) {
+                commentForm.addEventListener('submit', function(e) {
+                    const textarea = this.querySelector('textarea[name="comment"]');
+                    if (textarea.value.trim().length < 5) {
+                        e.preventDefault();
+                        alert('Izoh kamida 5 belgidan iborat bo\'lishi kerak!');
+                    }
+                });
+            }
+        });
+    </script>
+</body>
+</html>

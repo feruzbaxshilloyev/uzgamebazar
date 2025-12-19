@@ -1,0 +1,716 @@
+{% load static %}
+{% load filter %}
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>GameBazar - O'yinlar Bozori</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #121212 0%, #1a1a2e 100%);
+            color: #e0e0e0;
+            line-height: 1.6;
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+            flex: 1;
+        }
+
+        /* HEADER */
+        .header {
+            background: linear-gradient(135deg, #107c10 0%, #0b4d05 100%);
+            padding: 20px 0;
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.3);
+        }
+
+        .header-content {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .logo {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+            text-decoration: none;
+            color: white;
+        }
+
+        .logo img {
+            height: 50px;
+            width: 50px;
+            border-radius: 10px;
+            object-fit: cover;
+            border: 2px solid rgba(255, 255, 255, 0.3);
+        }
+
+        .logo-text {
+            font-size: 28px;
+            font-weight: 700;
+            background: linear-gradient(45deg, #fff, #b4f466);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            text-shadow: 0 2px 4px rgba(0, 0, 0, 0.2);
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 20px;
+            align-items: center;
+        }
+
+        .nav-link {
+            color: white;
+            text-decoration: none;
+            font-weight: 500;
+            padding: 10px 16px;
+            border-radius: 8px;
+            transition: all 0.3s ease;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            font-size: 16px;
+        }
+
+        .nav-link:hover {
+            background: rgba(255, 255, 255, 0.1);
+            transform: translateY(-2px);
+        }
+
+        .add-post-btn {
+            background: linear-gradient(135deg, #107c10, #0b4d05);
+            color: white;
+            border: none;
+            padding: 10px 20px;
+            border-radius: 8px;
+            font-weight: bold;
+            cursor: pointer;
+            transition: all 0.3s;
+            text-decoration: none;
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .add-post-btn:hover {
+            background: linear-gradient(135deg, #0e6b0e, #084207);
+            transform: scale(1.05);
+        }
+
+        /* MESSAGES */
+        .messages {
+            max-width: 1200px;
+            margin: 20px auto;
+            padding: 0 20px;
+        }
+
+        .alert {
+            padding: 15px;
+            border-radius: 5px;
+            margin-bottom: 10px;
+            border-left: 4px solid;
+        }
+
+        .alert-success {
+            background: rgba(124, 217, 107, 0.1);
+            border-color: #7cd96b;
+            color: #7cd96b;
+        }
+
+        .alert-danger {
+            background: rgba(255, 107, 107, 0.1);
+            border-color: #ff6b6b;
+            color: #ff6b6b;
+        }
+
+        /* MAIN CONTENT */
+        .main-content {
+            padding: 40px 0;
+            flex: 1;
+        }
+
+        /* FILTER FORM */
+        .filter-form {
+            margin-bottom: 40px;
+            text-align: center;
+        }
+
+        .filter-select {
+            background: linear-gradient(145deg, #1f1f1f, #2d2d2d);
+            border: 1px solid #107c10;
+            color: green;
+            padding: 12px 20px;
+            border-radius: 10px;
+            font-size: 16px;
+            min-width: 250px;
+            cursor: pointer;
+            transition: all 0.3s;
+            box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+        }
+
+        .filter-select:focus {
+            outline: none;
+            border-color: #7cd96b;
+            box-shadow: 0 0 0 3px rgba(124, 217, 107, 0.3);
+        }
+
+        /* GAMES GRID */
+        .section-title {
+            font-size: 32px;
+            color: #107c10;
+            margin-bottom: 30px;
+            text-align: center;
+        }
+
+        .games-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+            gap: 30px;
+            margin-bottom: 60px;
+        }
+
+        .game-card {
+            background: linear-gradient(145deg, #1f1f1f, #2d2d2d);
+            border-radius: 15px;
+            overflow: hidden;
+            transition: all 0.3s ease;
+            border: 1px solid #333;
+            box-shadow: 0 6px 12px rgba(0, 0, 0, 0.2);
+        }
+
+        .game-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 12px 24px rgba(0, 0, 0, 0.3);
+            border-color: #107c10;
+        }
+
+        .carousel {
+            position: relative;
+            height: 240px;
+            overflow: hidden;
+        }
+
+        .carousel-inner {
+            display: flex;
+            transition: transform 0.5s ease;
+            height: 100%;
+        }
+
+        .carousel-item {
+            min-width: 100%;
+            height: 100%;
+        }
+
+        .carousel-item img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+
+        .carousel-btn {
+            position: absolute;
+            top: 50%;
+            transform: translateY(-50%);
+            background: rgba(0, 0, 0, 0.5);
+            border: none;
+            color: white;
+            padding: 12px;
+            cursor: pointer;
+            border-radius: 50%;
+            z-index: 10;
+            width: 40px;
+            height: 40px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 18px;
+        }
+
+        .carousel-btn:hover {
+            background: rgba(0, 0, 0, 0.7);
+        }
+
+        .carousel-prev {
+            left: 15px;
+        }
+
+        .carousel-next {
+            right: 15px;
+        }
+
+        .game-info {
+            padding: 20px;
+        }
+
+        .game-title {
+            font-size: 20px;
+            margin-bottom: 10px;
+            color: white;
+        }
+
+        .game-price {
+            font-size: 24px;
+            color: #7cd96b;
+            font-weight: bold;
+            margin-bottom: 15px;
+        }
+
+        .game-rating {
+            display: flex;
+            align-items: center;
+            gap: 5px;
+            color: #ffd700;
+            margin-bottom: 15px;
+        }
+
+        .detail-btn {
+            background: linear-gradient(135deg, #107c10, #0b4d05);
+            color: white;
+            border: none;
+            padding: 12px 24px;
+            border-radius: 8px;
+            font-weight: bold;
+            cursor: pointer;
+            transition: all 0.3s;
+            width: 100%;
+            text-decoration: none;
+            display: block;
+            text-align: center;
+        }
+
+        .detail-btn:hover {
+            background: linear-gradient(135deg, #0e6b0e, #084207);
+            transform: scale(1.05);
+        }
+
+        .empty-message {
+            text-align: center;
+            padding: 60px 20px;
+            color: #888;
+            font-size: 18px;
+            grid-column: 1 / -1;
+            background: rgba(31, 31, 31, 0.5);
+            border-radius: 10px;
+            border: 2px dashed #333;
+        }
+
+        /* FOOTER */
+        .footer {
+            background: linear-gradient(135deg, #1a1a1a 0%, #121212 100%);
+            padding: 60px 0 30px;
+            margin-top: auto;
+            border-top: 2px solid #107c10;
+        }
+
+        .footer-content {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 40px;
+            margin-bottom: 40px;
+        }
+
+        .footer-section h3 {
+            color: #107c10;
+            margin-bottom: 20px;
+            font-size: 20px;
+        }
+
+        .footer-section p {
+            color: #aaa;
+            line-height: 1.8;
+        }
+
+        /* SOCIAL LINKS */
+        .social-links {
+            margin-top: 30px;
+        }
+
+        .social-links-title {
+            color: #107c10;
+            margin-bottom: 20px;
+            font-size: 18px;
+        }
+
+        .social-btn {
+            display: inline-flex;
+            align-items: center;
+            gap: 12px;
+            padding: 12px 24px;
+            margin: 8px;
+            border-radius: 10px;
+            text-decoration: none;
+            font-weight: 600;
+            transition: all 0.3s ease;
+            box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+        }
+
+        .social-btn:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 6px 12px rgba(0, 0, 0, 0.2);
+        }
+
+        .gmail-btn {
+            background: linear-gradient(135deg, #ea4335, #d14836);
+            color: white;
+        }
+
+        .gmail-btn:hover {
+            background: linear-gradient(135deg, #d14836, #b03c2e);
+        }
+
+        .telegram-btn {
+            background: linear-gradient(135deg, #0088cc, #006699);
+            color: white;
+        }
+
+        .telegram-btn:hover {
+            background: linear-gradient(135deg, #006699, #005580);
+        }
+
+        .social-icon {
+            width: 24px;
+            height: 24px;
+        }
+
+        /* COPYRIGHT */
+        .copyright {
+            text-align: center;
+            padding-top: 30px;
+            border-top: 1px solid #333;
+            color: #777;
+            font-size: 14px;
+        }
+
+        /* RESPONSIVE */
+        @media (max-width: 768px) {
+            .header-content {
+                flex-direction: column;
+                gap: 20px;
+            }
+
+            .nav-links {
+                flex-wrap: wrap;
+                justify-content: center;
+            }
+
+            .games-grid {
+                grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
+            }
+
+            .social-btn {
+                display: flex;
+                justify-content: center;
+                margin: 10px 0;
+            }
+        }
+
+        @media (max-width: 480px) {
+            .games-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .footer-content {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        /* ANIMATIONS */
+        @keyframes fadeIn {
+            from {
+                opacity: 0;
+                transform: translateY(20px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .fade-in {
+            animation: fadeIn 0.6s ease-out;
+        }
+    </style>
+</head>
+<body>
+
+    <!-- HEADER -->
+    <header class="header">
+        <div class="container">
+            <div class="header-content">
+                <a href="{% url 'acc:image' %}" class="logo">
+                    <img src="{% static 'images/gamebazar.png' %}" alt="GameBazar Logo">
+                    <span class="logo-text">GameBazar</span>
+                </a>
+
+                <nav class="nav-links">
+                    {% if admin %}
+                    <a href="/admin" class="logo">
+Admin panel            </a>
+                    {% else %}
+                    <a href="{% url 'acc:contact' %}" class="logo">
+📱Biz bilan bog'lanish                </a>
+                    {% endif %}
+                    {% if user.is_authenticated %}
+                        <!-- Savat -->
+                        <a href="{% url 'post:cart' %}" class="nav-link" title="Savat">
+                            <span>🛒</span> Savat
+                        </a>
+
+                        <!-- Like -->
+                        <a href="{% url 'post:like' %}" class="nav-link" title="Yoqtirganlar">
+                            <span>❤️</span> Saralangan
+                        </a>
+
+                        <!-- List -->
+                        <a href="{% url 'post:post_list' %}" class="nav-link" title="E'lonlar">
+                            <span>📋</span> Bozor
+                        </a>
+
+                        <!-- E'lon qo'shish -->
+                        <a href="{% url 'post:create' %}" class="add-post-btn">
+                            <span>+</span> Yangi E'lon
+                        </a>
+
+                        <!-- Profil -->
+                        <a href="{% url 'acc:profile' %}" class="nav-link" title="Profil">
+                            <span>👤</span> Profil
+                        </a>
+                    {% else %}
+                        <a href="{% url 'acc:login' %}" class="add-post-btn">
+                            <span>🔑</span> Kirish
+                        </a>
+                    {% endif %}
+                </nav>
+            </div>
+        </div>
+    </header>
+
+    <!-- MESSAGES -->
+    {% if messages %}
+        <div class="messages">
+            {% for message in messages %}
+                <div class="alert alert-{{ message.tags }}">
+                    {{ message }}
+                </div>
+            {% endfor %}
+        </div>
+    {% endif %}
+
+    <!-- MAIN CONTENT -->
+    <main class="main-content">
+        <div class="container">
+            <!-- WELCOME SECTION -->
+            <section class="welcome-section fade-in">
+                <h1 class="section-title">O'yinlar Bozori</h1>
+                <p style="text-align: center; color: #aaa; margin-bottom: 40px; max-width: 600px; margin: 0 auto 40px;">
+                    Eng sara o'yinlarni sotib oling yoki o'z o'yiningizni soting.
+                    Ishonchli va xavfsiz platforma.
+                </p>
+            </section>
+
+            <!-- FILTER FORM -->
+            <form class="filter-form">
+                <select name="game" onchange="this.form.submit()" class="filter-select">
+                    <option value="">Barcha o'yinlar</option>
+                    {% for g in games %}
+                        <option value="{{ g }}" {% if request.GET.game == g %}selected{% endif %}>{{ g }}</option>
+                    {% endfor %}
+                </select>
+            </form>
+
+            <!-- GAMES GRID -->
+            <div class="games-grid">
+                {% for item in listings %}
+                    <div class="game-card fade-in">
+                        <!-- Carousel -->
+                        <div class="carousel" id="carousel-{{ item.id }}">
+                            <div class="carousel-inner">
+                                {% for img in item.images.all %}
+                                    <div class="carousel-item {% if forloop.first %}active{% endif %}">
+                                        <img src="{{ img.image.url }}" alt="{{ item.game }}">
+                                    </div>
+                                {% empty %}
+                                    <div class="carousel-item active">
+                                        <img src="{% static 'images/gamebazar.png' %}" alt="Rasm yo'q">
+                                    </div>
+                                {% endfor %}
+                            </div>
+
+                            {% if item.images.all.count > 1 %}
+                                <button class="carousel-btn carousel-prev" onclick="prevSlide({{ item.id }})">❮</button>
+                                <button class="carousel-btn carousel-next" onclick="nextSlide({{ item.id }})">❯</button>
+                            {% endif %}
+                        </div>
+
+                        <div class="game-info">
+                            <h3 class="game-title">{{ item.game }}</h3>
+                            <div class="game-rating">
+                                <span>⭐</span>
+                                <span>Rating: {{ item.rating }}</span>
+                            </div>
+                            <div class="game-price">{{ item.price|pp }} so'm</div>
+                            <a href="{% url 'post:post_detail' item.pk %}" class="detail-btn">Batafsil ko'rish</a>
+                        </div>
+                    </div>
+                {% empty %}
+                    <div class="empty-message">
+                        <h3>E'lonlar topilmadi</h3>
+                        <p>Hozircha bu kategoriyada e'lonlar mavjud emas.</p>
+                        {% if user.is_authenticated %}
+                            <a href="{% url 'post:create' %}" class="detail-btn" style="margin-top: 20px; max-width: 200px; margin-left: auto; margin-right: auto;">
+                                Birinchi e'lonni qo'shing
+                            </a>
+                        {% endif %}
+                    </div>
+                {% endfor %}
+            </div>
+        </div>
+    </main>
+
+    <!-- FOOTER -->
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-content">
+                <!-- About Section -->
+                <div class="footer-section">
+                    <h3>GameBazar haqida</h3>
+                    <p>
+                        GameBazar - bu o'yin ishqibozlari uchun yaratilgan platforma bo'lib,
+                        bu yerda siz o'zingizning sevimli o'yinlaringizni sotib olishingiz
+                        yoki sotishingiz mumkin.
+                    </p>
+                </div>
+
+                <!-- Contact Section -->
+                <div class="footer-section">
+                    <h3>Aloqa</h3>
+                    <p>
+                        Savollar yoki takliflar uchun biz bilan bog'laning.
+                        Biz sizning fikr-mulohazalaringizni qadrlaymiz.
+                    </p>
+
+                    <!-- Social Media Links -->
+                    <div class="social-links">
+                        <div class="social-links-title">Biz bilan bog'laning</div>
+
+                        <!-- Gmail -->
+                        <a href="mailto:baxshilloyevferuz23@gmail.com?subject=GameBazar%20Aloqa&body=Salom,%20GameBazar%20jamoasi!"
+                           class="social-btn gmail-btn"
+                           target="_blank">
+                            <svg class="social-icon" viewBox="0 0 24 24">
+                                <path fill="currentColor" d="M20,4H4C2.9,4 2,4.9 2,6V18C2,19.1 2.9,20 4,20H20C21.1,20 22,19.1 22,18V6C22,4.9 21.1,4 20,4M20,8L12,13L4,8V6L12,11L20,6V8Z" />
+                            </svg>
+                            Gmail
+                        </a>
+
+                        <!-- Telegram -->
+                        <a href="https://t.me/gamebazar23"
+                           class="social-btn telegram-btn"
+                           target="_blank">
+                            <svg class="social-icon" viewBox="0 0 24 24">
+                                <path fill="currentColor" d="M9.78,18.65L10.06,14.42L17.74,7.5C18.08,7.19 17.67,7.04 17.22,7.31L7.74,13.3L3.64,12C2.76,11.75 2.75,11.14 3.84,10.7L19.81,4.54C20.54,4.21 21.24,4.72 20.96,5.84L18.24,18.65C18.05,19.56 17.5,19.78 16.74,19.36L12.6,16.3L10.61,18.23C10.38,18.46 10.19,18.65 9.78,18.65Z" />
+                            </svg>
+                            Telegram
+                        </a>
+                    </div>
+                </div>
+
+                <!-- Links Section -->
+                <div class="footer-section">
+                    <h3>Foydali havolalar</h3>
+                    <div style="display: flex; flex-direction: column; gap: 10px;">
+                        <a href="/terms" style="color: #aaa; text-decoration: none; transition: color 0.3s;">
+                            📄 Foydalanish shartlari
+                        </a>
+                        <a href="/privacy" style="color: #aaa; text-decoration: none; transition: color 0.3s;">
+                            🔒 Maxfiylik siyosati
+                        </a>
+                        <a href="/help" style="color: #aaa; text-decoration: none; transition: color 0.3s;">
+                            ❓ Yordam markazi
+                        </a>
+                        <a href="/faq" style="color: #aaa; text-decoration: none; transition: color 0.3s;">
+                            ❔ Ko'p beriladigan savollar
+                        </a>
+                    </div>
+                </div>
+            </div>
+
+            <!-- COPYRIGHT -->
+            <div class="copyright">
+                <p>&copy; 2024 GameBazar. Barcha huquqlar himoyalangan.</p>
+                <p>O'yinlar - bu hayot, biz esa uning qulay qismi</p>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        // Carousel funksiyalari
+        function showSlide(itemId, index) {
+            const carousel = document.querySelector(`#carousel-${itemId} .carousel-inner`);
+            const items = carousel.querySelectorAll('.carousel-item');
+
+            items.forEach(item => item.classList.remove('active'));
+            items[index].classList.add('active');
+
+            // Transform bilan siljitish
+            carousel.style.transform = `translateX(-${index * 100}%)`;
+        }
+
+        function nextSlide(itemId) {
+            const carousel = document.querySelector(`#carousel-${itemId} .carousel-inner`);
+            const items = carousel.querySelectorAll('.carousel-item');
+            const activeIndex = Array.from(items).findIndex(item => item.classList.contains('active'));
+            const nextIndex = (activeIndex + 1) % items.length;
+
+            showSlide(itemId, nextIndex);
+        }
+
+        function prevSlide(itemId) {
+            const carousel = document.querySelector(`#carousel-${itemId} .carousel-inner`);
+            const items = carousel.querySelectorAll('.carousel-item');
+            const activeIndex = Array.from(items).findIndex(item => item.classList.contains('active'));
+            const prevIndex = (activeIndex - 1 + items.length) % items.length;
+
+            showSlide(itemId, prevIndex);
+        }
+
+        // Avtomatik carousel (har 5 soniyada)
+        document.addEventListener('DOMContentLoaded', function() {
+            {% for item in listings %}
+                {% if item.images.all.count > 1 %}
+                    setInterval(() => nextSlide({{ item.id }}), 5000);
+                {% endif %}
+            {% endfor %}
+
+            // Smooth animations for elements
+            const observer = new IntersectionObserver((entries) => {
+                entries.forEach(entry => {
+                    if (entry.isIntersecting) {
+                        entry.target.classList.add('fade-in');
+                    }
+                });
+            }, { threshold: 0.1 });
+
+            // Observe game cards
+            document.querySelectorAll('.game-card').forEach(card => {
+                observer.observe(card);
+            });
+        });
+    </script>
+</body>
+</html>

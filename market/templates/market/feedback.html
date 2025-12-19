@@ -1,0 +1,609 @@
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+    <meta charset="UTF-8">
+    <title>{{ listing.name }} {{ listing.soname }} - Fikrlar | GameBazar</title>
+
+    <!-- Bootstrap 5 CSS -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <!-- Bootstrap Icons -->
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.0/font/bootstrap-icons.css">
+
+    <style>
+        :root {
+            --xbox-green: #107C10;
+            --xbox-dark-green: #0E5A0E;
+            --xbox-black: #000000;
+            --xbox-dark-gray: #1A1A1A;
+            --xbox-gray: #333333;
+            --xbox-light-gray: #555555;
+            --xbox-white: #FFFFFF;
+            --xbox-accent: #7CD96B;
+            --xbox-blue: #00A4EF;
+            --xbox-red: #E81123;
+            --xbox-yellow: #FFC107;
+        }
+
+        body {
+            background: linear-gradient(135deg, var(--xbox-black) 0%, var(--xbox-dark-gray) 100%);
+            color: var(--xbox-white);
+            font-family: 'Segoe UI', 'Helvetica Neue', Arial, sans-serif;
+            min-height: 100vh;
+            padding-top: 20px;
+            padding-bottom: 20px;
+        }
+
+        /* Xbox Navigation */
+        .navbar-custom {
+            background: linear-gradient(135deg, var(--xbox-dark-gray) 0%, var(--xbox-gray) 100%);
+            border-bottom: 3px solid var(--xbox-green);
+            box-shadow: 0 4px 15px rgba(16, 124, 16, 0.2);
+            margin-bottom: 30px;
+        }
+
+        .xbox-btn {
+            background: linear-gradient(135deg, var(--xbox-green) 0%, var(--xbox-dark-green) 100%);
+            border: none;
+            color: var(--xbox-white);
+            padding: 10px 25px;
+            border-radius: 4px;
+            font-weight: 600;
+            transition: all 0.3s;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+            text-decoration: none;
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .xbox-btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 8px 20px rgba(16, 124, 16, 0.4);
+            color: var(--xbox-white);
+        }
+
+        /* Xbox Container */
+        .xbox-container {
+            max-width: 1000px;
+            margin: 0 auto;
+            padding: 0 15px;
+        }
+
+        /* Xbox Header */
+        .xbox-header {
+            background: linear-gradient(135deg, var(--xbox-dark-gray) 0%, var(--xbox-gray) 100%);
+            border-radius: 15px;
+            padding: 40px;
+            margin-bottom: 30px;
+            border: 2px solid var(--xbox-green);
+            text-align: center;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .xbox-header::before {
+            content: '';
+            position: absolute;
+            top: -50%;
+            right: -50%;
+            width: 200px;
+            height: 200px;
+            background: rgba(16, 124, 16, 0.1);
+            border-radius: 50%;
+        }
+
+        .profile-avatar-large {
+            width: 120px;
+            height: 120px;
+            border-radius: 50%;
+            border: 4px solid var(--xbox-green);
+            margin: 0 auto 20px;
+            display: block;
+            object-fit: cover;
+            background: var(--xbox-gray);
+        }
+
+        /* Xbox Sections */
+        .xbox-section {
+            background: linear-gradient(135deg, var(--xbox-dark-gray) 0%, var(--xbox-gray) 100%);
+            border-radius: 15px;
+            padding: 30px;
+            margin-bottom: 30px;
+            border: 2px solid var(--xbox-light-gray);
+        }
+
+        .section-title {
+            color: var(--xbox-green);
+            font-size: 1.4rem;
+            margin-bottom: 25px;
+            padding-bottom: 15px;
+            border-bottom: 2px solid var(--xbox-green);
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .section-title i {
+            font-size: 1.6rem;
+            color: var(--xbox-accent);
+        }
+
+        /* User List */
+        .user-list {
+            display: flex;
+            flex-direction: column;
+            gap: 15px;
+        }
+
+        .user-card {
+            background: linear-gradient(135deg, var(--xbox-gray) 0%, var(--xbox-dark-gray) 100%);
+            border-radius: 10px;
+            padding: 20px;
+            border: 2px solid var(--xbox-light-gray);
+            transition: all 0.3s;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+        }
+
+        .user-card:hover {
+            border-color: var(--xbox-green);
+            transform: translateX(5px);
+        }
+
+        .user-info {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+        }
+
+        .user-avatar {
+            width: 50px;
+            height: 50px;
+            border-radius: 50%;
+            border: 2px solid var(--xbox-green);
+            object-fit: cover;
+            background: var(--xbox-gray);
+        }
+
+        .user-details {
+            display: flex;
+            flex-direction: column;
+        }
+
+        .user-name {
+            color: var(--xbox-accent);
+            font-weight: 700;
+            font-size: 1.1rem;
+            margin-bottom: 5px;
+        }
+
+        .user-date {
+            color: var(--xbox-light-gray);
+            font-size: 0.9rem;
+        }
+
+        .profile-link {
+            background: linear-gradient(135deg, var(--xbox-green) 0%, var(--xbox-dark-green) 100%);
+            color: var(--xbox-white);
+            padding: 8px 20px;
+            border-radius: 5px;
+            text-decoration: none;
+            font-weight: 600;
+            transition: all 0.3s;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .profile-link:hover {
+            background: linear-gradient(135deg, var(--xbox-dark-green) 0%, #0E5A0E 100%);
+            color: var(--xbox-white);
+            transform: translateY(-2px);
+        }
+
+        /* Comments Section */
+        .comments-container {
+            display: flex;
+            flex-direction: column;
+            gap: 20px;
+        }
+
+        .comment-card {
+            background: linear-gradient(135deg, rgba(124, 217, 107, 0.1) 0%, rgba(16, 124, 16, 0.1) 100%);
+            border-radius: 10px;
+            padding: 20px;
+            border: 2px solid var(--xbox-green);
+            position: relative;
+        }
+
+        .comment-header {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            margin-bottom: 15px;
+            padding-bottom: 10px;
+            border-bottom: 1px solid rgba(124, 217, 107, 0.3);
+        }
+
+        .comment-sender {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .comment-avatar {
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            border: 2px solid var(--xbox-accent);
+            object-fit: cover;
+        }
+
+        .sender-name {
+            color: var(--xbox-accent);
+            font-weight: 700;
+        }
+
+        .anonymous-badge {
+            background: rgba(255, 193, 7, 0.2);
+            color: var(--xbox-yellow);
+            padding: 3px 10px;
+            border-radius: 15px;
+            font-size: 0.8rem;
+            font-weight: 600;
+        }
+
+        .comment-date {
+            color: var(--xbox-light-gray);
+            font-size: 0.9rem;
+        }
+
+        .comment-message {
+            color: var(--xbox-white);
+            line-height: 1.6;
+            font-size: 1.05rem;
+            padding: 15px;
+            background: rgba(0,0,0,0.2);
+            border-radius: 8px;
+            border-left: 4px solid var(--xbox-green);
+        }
+
+        /* Empty State */
+        .empty-state {
+            text-align: center;
+            padding: 40px 20px;
+            color: var(--xbox-light-gray);
+        }
+
+        .empty-icon {
+            font-size: 3rem;
+            color: var(--xbox-green);
+            margin-bottom: 15px;
+            opacity: 0.5;
+        }
+
+        /* Xbox Footer */
+        .xbox-footer {
+            background: linear-gradient(135deg, var(--xbox-dark-gray) 0%, var(--xbox-black) 100%);
+            border-top: 3px solid var(--xbox-green);
+            padding: 30px 0;
+            margin-top: 50px;
+            border-radius: 15px 15px 0 0;
+        }
+
+        .xbox-logo {
+            font-size: 1.5rem;
+            font-weight: 800;
+            color: var(--xbox-green);
+            text-transform: uppercase;
+            letter-spacing: 2px;
+        }
+
+        /* Stats Cards */
+        .stats-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 20px;
+            margin-bottom: 40px;
+        }
+
+        .stat-card {
+            background: linear-gradient(135deg, var(--xbox-gray) 0%, var(--xbox-dark-gray) 100%);
+            border-radius: 10px;
+            padding: 25px;
+            text-align: center;
+            border: 2px solid var(--xbox-light-gray);
+            transition: all 0.3s;
+        }
+
+        .stat-card:hover {
+            border-color: var(--xbox-green);
+            transform: translateY(-5px);
+        }
+
+        .stat-number {
+            font-size: 2.5rem;
+            font-weight: 800;
+            margin-bottom: 10px;
+            background: linear-gradient(135deg, var(--xbox-accent), var(--xbox-green));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        .stat-label {
+            color: var(--xbox-accent);
+            font-size: 0.9rem;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+
+        /* Responsive */
+        @media (max-width: 768px) {
+            .xbox-header {
+                padding: 25px 20px;
+            }
+
+            .xbox-section {
+                padding: 20px;
+            }
+
+            .user-card {
+                flex-direction: column;
+                align-items: flex-start;
+                gap: 15px;
+            }
+
+            .profile-link {
+                width: 100%;
+                justify-content: center;
+            }
+
+            .stats-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        /* Scrollbar */
+        ::-webkit-scrollbar {
+            width: 12px;
+        }
+
+        ::-webkit-scrollbar-track {
+            background: var(--xbox-dark-gray);
+        }
+
+        ::-webkit-scrollbar-thumb {
+            background: var(--xbox-green);
+            border-radius: 6px;
+        }
+
+        ::-webkit-scrollbar-thumb:hover {
+            background: var(--xbox-accent);
+        }
+    </style>
+</head>
+<body>
+    <!-- Xbox Navigation -->
+    <nav class="navbar navbar-expand-lg navbar-custom navbar-dark rounded">
+        <div class="container">
+            <a class="navbar-brand fw-bold d-flex align-items-center" href="/">
+                <span class="xbox-logo">GameBazar</span>
+            </a>
+            <div>
+                <a href="{% url 'acc:profile' %}" class="xbox-btn">
+                    <i class="bi bi-arrow-left me-2"></i> Profilga qaytish
+                </a>
+            </div>
+        </div>
+    </nav>
+
+    <div class="xbox-container">
+        <!-- Xbox Header -->
+        <div class="xbox-header">
+            <!-- Profile Image -->
+            {% if listing.image %}
+            <img src="{{ listing.image.url }}" alt="Profil rasmi" class="profile-avatar-large">
+            {% else %}
+            <div class="profile-avatar-large d-flex align-items-center justify-content-center">
+                <i class="bi bi-person-fill" style="font-size: 3rem; color: var(--xbox-accent);"></i>
+            </div>
+            {% endif %}
+
+            <!-- Profile Info -->
+            <h1 class="display-6 fw-bold mb-3" style="color: var(--xbox-accent);">
+                {{ listing.name }} {{ listing.soname }}
+            </h1>
+            <p class="mb-0" style="color: var(--xbox-blue);">
+                <i class="bi bi-chat-left-text me-2"></i>
+                Fikr bildirishlar tarixi
+            </p>
+        </div>
+
+        <!-- Statistics -->
+        <div class="stats-grid">
+            <div class="stat-card">
+                <div class="stat-number">{{ liked_users.count }}</div>
+                <div class="stat-label">Ijobiy fikrlar</div>
+            </div>
+            <div class="stat-card">
+                <div class="stat-number">{{ reported_users.count }}</div>
+                <div class="stat-label">Salbiy fikrlar</div>
+            </div>
+            <div class="stat-card">
+                <div class="stat-number">{{ comments.count }}</div>
+                <div class="stat-label">Izohlar</div>
+            </div>
+            <div class="stat-card">
+                <div class="stat-number">{{ liked_users.count|add:reported_users.count|add:comments.count    }}</div>
+                <div class="stat-label">Umumiy baholar</div>
+            </div>
+        </div>
+
+        <!-- Positive Feedback Section -->
+        <div class="xbox-section">
+            <h2 class="section-title">
+                <i class="bi bi-hand-thumbs-up-fill"></i>
+                Ijobiy fikr bildirganlar
+            </h2>
+
+            {% if liked_users %}
+            <div class="user-list">
+                {% for like in liked_users %}
+                <div class="user-card">
+                    <div class="user-info">
+                        {% if like.owner.accountlisting_set.first and like.owner.accountlisting_set.first.image %}
+                        <img src="{{ like.owner.accountlisting_set.first.image.url }}" alt="Profil rasmi" class="user-avatar">
+                        {% else %}
+                        <div class="user-avatar d-flex align-items-center justify-content-center">
+                            <i class="bi bi-person" style="color: var(--xbox-accent);"></i>
+                        </div>
+                        {% endif %}
+                        <div class="user-details">
+                            <span class="user-name">
+                                {% if like.owner.accountlisting_set.first %}
+                                    {{ like.owner.accountlisting_set.first.name }}
+                                {% else %}
+                                    {{ like.owner.user.username }}
+                                {% endif %}
+                            </span>
+                            <span class="user-date">
+                                <i class="bi bi-calendar me-1"></i>
+                                {{ like.created|date:"d.m.Y H:i" }}
+                            </span>
+                        </div>
+                    </div>
+                    <a href="{% url 'post:uprof' like.owner.user.id %}" class="profile-link">
+                        <i class="bi bi-person-circle"></i> Profil
+                    </a>
+                </div>
+                {% endfor %}
+            </div>
+            {% else %}
+            <div class="empty-state">
+                <div class="empty-icon">
+                    <i class="bi bi-hand-thumbs-up"></i>
+                </div>
+                <p>Hali hech kim ijobiy fikr bildirmagan</p>
+            </div>
+            {% endif %}
+        </div>
+
+        <!-- Negative Feedback Section -->
+
+        <!-- Comments Section -->
+        <div class="xbox-section">
+            <h2 class="section-title">
+                <i class="bi bi-chat-left-text-fill"></i>
+                Foydalanuvchi izohlari
+            </h2>
+
+            {% if comments %}
+            <div class="comments-container">
+                {% for comment in comments %}
+                <div class="comment-card">
+                    <div class="comment-header">
+                        <div class="comment-sender">
+                            {% if comment.sender.image %}
+                            <img src="{{ comment.sender.image.url }}" alt="Profil rasmi" class="comment-avatar">
+                            {% else %}
+                            <div class="comment-avatar d-flex align-items-center justify-content-center">
+                                <i class="bi bi-person-fill"></i>
+                            </div>
+                            {% endif %}
+                            <div>
+                                {% if comment.is_anonymous %}
+                                <div class="anonymous-badge">
+                                    <i class="bi bi-incognito me-1"></i> Anonim
+                                </div>
+                                {% else %}
+                                <span class="sender-name">{{ comment.sender.name }}</span>
+                                {% endif %}
+                            </div>
+                        </div>
+                        <div class="comment-date">
+                            <i class="bi bi-clock me-1"></i>
+                            {{ comment.created_at|date:"d.m.Y H:i" }}
+                        </div>
+                    </div>
+                    <div class="comment-message">
+                        {{ comment.message }}
+                    </div>
+                </div>
+                {% endfor %}
+            </div>
+            {% else %}
+            <div class="empty-state">
+                <div class="empty-icon">
+                    <i class="bi bi-chat-left"></i>
+                </div>
+                <p>Hali hech qanday izoh qoldirilmagan</p>
+            </div>
+            {% endif %}
+        </div>
+
+        <!-- Back Button -->
+        <div class="text-center mt-5">
+            <a href="{% url 'post:uprof' listing.user.id %}" class="xbox-btn" style="font-size: 1.1rem; padding: 15px 40px;">
+                <i class="bi bi-arrow-left me-2"></i> Profilga qaytish
+            </a>
+        </div>
+    </div>
+
+    <!-- Xbox Footer -->
+    <footer class="xbox-footer">
+        <div class="container">
+            <div class="row align-items-center">
+                <div class="col-md-4 mb-4 mb-md-0">
+                    <div class="d-flex align-items-center">
+                        <div>
+                            <h3 class="xbox-logo mb-2">GameBazar</h3>
+                            <p class="mb-0" style="color: var(--xbox-accent);">
+                                O'yin accountlari platformasi
+                            </p>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-md-4 mb-4 mb-md-0 text-center">
+                    <p class="mb-0" style="color: var(--xbox-accent);">
+                        <i class="bi bi-bar-chart me-2"></i>
+                        Jami fikrlar: {{ liked_users.count|add:reported_users.count|add:comments.count }}
+                    </p>
+                </div>
+                <div class="col-md-4 text-center text-md-end">
+                    <p class="mb-0" style="color: var(--xbox-accent);">
+                        © 2024 GameBazar. Barcha huquqlar himoyalangan.
+                    </p>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Bootstrap JS -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+
+    <script>
+        // Card hover animations
+        document.querySelectorAll('.user-card, .comment-card').forEach(card => {
+            card.addEventListener('mouseenter', function() {
+                this.style.transform = this.classList.contains('user-card')
+                    ? 'translateX(8px)'
+                    : 'translateY(-5px)';
+            });
+
+            card.addEventListener('mouseleave', function() {
+                this.style.transform = 'translateX(0) translateY(0)';
+            });
+        });
+
+        // Smooth scroll for page load
+        document.addEventListener('DOMContentLoaded', function() {
+            window.scrollTo({
+                top: 0,
+                behavior: 'smooth'
+            });
+        });
+    </script>
+</body>
+</html>
