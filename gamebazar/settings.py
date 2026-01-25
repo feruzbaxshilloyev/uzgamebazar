@@ -25,7 +25,7 @@ SECRET_KEY = 'django-insecure-qdzr-p)=57(=f24w$s6h884i@3g@zq6hcb#br$2jwxl7g$r6*=
 # SECURITY WARNING: don't run with debug turned on in production!
 DEBUG = False
 
-ALLOWED_HOSTS = ['*']
+ALLOWED_HOSTS = ['uzgamebazar.uz', 'www.uzgamebazar.uz']
 
 
 # Application definition
@@ -179,4 +179,5 @@ LOGGING = {
         },
     },
 }
+
 
